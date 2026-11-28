@@ -14,7 +14,7 @@
         $certifications = config('site.certifications');
     @endphp
 
-    <section data-hero-slider class="hero-slider relative isolate grid min-h-[100svh] overflow-hidden bg-brand-950 sm:min-h-[92vh]">
+    <section data-hero-slider class="hero-slider relative isolate grid min-h-[115svh] overflow-hidden bg-brand-950 sm:min-h-[92vh]">
         @foreach ($slides as $slide)
             <div
                 data-slide
@@ -26,21 +26,21 @@
                 <div class="absolute inset-0 bg-gradient-to-r from-brand-950/95 via-brand-950/85 to-brand-950/35"></div>
                 <div class="absolute inset-0 bg-gradient-to-t from-brand-950/85 via-transparent to-brand-950/30"></div>
 
-                <div class="shell relative flex min-h-[100svh] flex-col justify-center pt-20 pb-28 sm:min-h-[92vh] sm:pt-24 sm:pb-32">
+                <div class="shell relative flex min-h-[115svh] flex-col justify-center pt-16 pb-44 sm:min-h-[92vh] sm:pt-24 sm:pb-32">
                     <div class="max-w-4xl">
-                        <span class="hero-anim eyebrow eyebrow-light" style="--d: 0ms">{{ $slide['eyebrow'] }}</span>
+                        <span class="hero-anim eyebrow eyebrow-light max-w-full text-[0.6rem] leading-relaxed tracking-[0.14em] sm:text-[0.7rem] sm:tracking-[0.22em]" style="--d: 0ms">{{ $slide['eyebrow'] }}</span>
 
-                        <h1 class="hero-anim mt-6 font-display text-[2.05rem] leading-[1] font-bold tracking-tight text-white uppercase text-shadow-hero sm:text-6xl lg:text-7xl xl:text-[5.1rem]" style="--d: 120ms">
+                        <h1 class="hero-anim mt-5 font-display text-[1.85rem] leading-[1.02] font-bold tracking-tight text-white uppercase text-shadow-hero sm:mt-6 sm:text-6xl lg:text-7xl xl:text-[5.1rem]" style="--d: 120ms">
                             @foreach ($slide['title_lines'] as $line)
                                 <span class="{{ $line['class'] }}">{{ $line['text'] }}</span>
                             @endforeach
                         </h1>
 
-                        <p class="hero-anim mt-6 max-w-xl text-sm leading-relaxed text-white/70 sm:mt-7 sm:text-base lg:text-lg" style="--d: 240ms">
+                        <p class="hero-anim mt-5 max-w-xl text-sm leading-relaxed text-white/70 sm:mt-7 sm:text-base lg:text-lg" style="--d: 240ms">
                             {{ $slide['description'] }}
                         </p>
 
-                        <div class="hero-anim mt-8 flex flex-col items-stretch gap-3 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center" style="--d: 360ms">
+                        <div class="hero-anim mt-7 flex flex-col items-stretch gap-3 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center" style="--d: 360ms">
                             <x-button :href="route('products')" variant="light" size="lg">
                                 Explore our products
                                 <x-icon name="arrow-right" class="h-4 w-4 transition group-hover:translate-x-1" />
@@ -50,9 +50,9 @@
                             </x-button>
                         </div>
 
-                        <div class="hero-anim mt-10 flex flex-wrap items-center gap-x-7 gap-y-3" style="--d: 480ms">
+                        <div class="hero-anim mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 sm:mt-10 sm:gap-x-7" style="--d: 480ms">
                             @foreach (['Owned factory', 'Verified compliance', 'Global delivery'] as $point)
-                                <span class="inline-flex items-center gap-2 text-[0.68rem] font-semibold tracking-[0.16em] text-white/60 uppercase">
+                                <span class="inline-flex items-center gap-2 text-[0.62rem] font-semibold tracking-[0.14em] text-white/75 uppercase sm:text-[0.68rem] sm:tracking-[0.16em]">
                                     <span class="grid h-5 w-5 place-items-center rounded-full bg-brand-500/25 text-brand-200">
                                         <x-icon name="check" class="h-3 w-3" />
                                     </span>
@@ -65,7 +65,7 @@
             </div>
         @endforeach
 
-        <div class="absolute inset-x-0 bottom-0 z-20">
+        <div class="absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-brand-950/80 via-brand-950/25 to-transparent pt-14">
             <div class="shell flex items-end justify-between gap-4 pb-8 sm:pb-10">
                 <div class="flex items-center gap-2">
                     @foreach ($slides as $slide)
