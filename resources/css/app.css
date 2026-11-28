@@ -456,7 +456,7 @@
 }
 
 .mobile-menu.is-open {
-    max-height: calc(100svh - 4.5rem);
+    max-height: calc(100svh - 4.75rem);
     overflow-y: auto;
 }
 

@@ -24,7 +24,7 @@
             </p>
         </div>
 
-        <div class="reveal reveal-right flex flex-wrap gap-3" style="--reveal-delay: 220ms">
+        <div class="reveal reveal-right flex flex-col gap-3 sm:flex-row sm:flex-wrap" style="--reveal-delay: 220ms">
             <x-button :href="$primaryHref ?? route('contact')" variant="light" size="lg">
                 {{ $primaryLabel }}
                 <x-icon name="arrow-right" class="h-4 w-4 transition group-hover:translate-x-1" />

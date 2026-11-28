@@ -14,11 +14,11 @@
         $certifications = config('site.certifications');
     @endphp
 
-    <section data-hero-slider class="hero-slider relative isolate min-h-[88vh] overflow-hidden bg-brand-950 sm:min-h-[92vh]">
+    <section data-hero-slider class="hero-slider relative isolate grid min-h-[100svh] overflow-hidden bg-brand-950 sm:min-h-[92vh]">
         @foreach ($slides as $slide)
             <div
                 data-slide
-                @class(['hero-slide absolute inset-0', 'is-active' => $loop->first])
+                @class(['hero-slide relative col-start-1 row-start-1', 'is-active' => $loop->first])
                 aria-hidden="{{ $loop->first ? 'false' : 'true' }}"
                 @if (! $loop->first) inert @endif
             >
@@ -26,21 +26,21 @@
                 <div class="absolute inset-0 bg-gradient-to-r from-brand-950/95 via-brand-950/85 to-brand-950/35"></div>
                 <div class="absolute inset-0 bg-gradient-to-t from-brand-950/85 via-transparent to-brand-950/30"></div>
 
-                <div class="shell relative flex min-h-[88vh] flex-col justify-center pt-24 pb-36 sm:min-h-[92vh] sm:pb-32">
+                <div class="shell relative flex min-h-[100svh] flex-col justify-center pt-20 pb-28 sm:min-h-[92vh] sm:pt-24 sm:pb-32">
                     <div class="max-w-4xl">
                         <span class="hero-anim eyebrow eyebrow-light" style="--d: 0ms">{{ $slide['eyebrow'] }}</span>
 
-                        <h1 class="hero-anim mt-6 font-display text-[2.35rem] leading-[0.97] font-bold tracking-tight text-white uppercase text-shadow-hero sm:text-6xl lg:text-7xl xl:text-[5.1rem]" style="--d: 120ms">
+                        <h1 class="hero-anim mt-6 font-display text-[2.05rem] leading-[1] font-bold tracking-tight text-white uppercase text-shadow-hero sm:text-6xl lg:text-7xl xl:text-[5.1rem]" style="--d: 120ms">
                             @foreach ($slide['title_lines'] as $line)
                                 <span class="{{ $line['class'] }}">{{ $line['text'] }}</span>
                             @endforeach
                         </h1>
 
-                        <p class="hero-anim mt-7 max-w-xl text-sm leading-relaxed text-white/70 sm:text-base lg:text-lg" style="--d: 240ms">
+                        <p class="hero-anim mt-6 max-w-xl text-sm leading-relaxed text-white/70 sm:mt-7 sm:text-base lg:text-lg" style="--d: 240ms">
                             {{ $slide['description'] }}
                         </p>
 
-                        <div class="hero-anim mt-9 flex flex-wrap items-center gap-3" style="--d: 360ms">
+                        <div class="hero-anim mt-8 flex flex-col items-stretch gap-3 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center" style="--d: 360ms">
                             <x-button :href="route('products')" variant="light" size="lg">
                                 Explore our products
                                 <x-icon name="arrow-right" class="h-4 w-4 transition group-hover:translate-x-1" />
@@ -199,6 +199,73 @@
                     <x-button :href="route('locations')" variant="outline" size="md">
                         Our locations
                     </x-button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section relative overflow-hidden bg-brand-950">
+        <div class="absolute inset-0 pattern-grid opacity-25"></div>
+        <div class="absolute -right-24 -bottom-24 h-80 w-80 rounded-full bg-brand-500/20 blur-3xl"></div>
+
+        <div class="shell relative grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+            <div class="reveal reveal-left lg:col-span-5">
+                <div class="relative mx-auto max-w-md lg:max-w-none">
+                    <div class="absolute -top-4 -left-4 h-full w-full rounded-[2rem] border border-white/10 bg-white/5" aria-hidden="true"></div>
+
+                    <div class="relative overflow-hidden rounded-[2rem] bg-brand-100 shadow-card">
+                        <img
+                            src="{{ asset('images/teams/abdul-jalil.png') }}"
+                            alt="Md. Abdul Jalil, Managing Director of Hibat Apparels Ltd."
+                            loading="lazy"
+                            decoding="async"
+                            class="aspect-[4/5] w-full object-cover object-top"
+                        >
+                    </div>
+
+                    <div class="absolute -right-3 -bottom-6 rounded-2xl bg-brand-600 px-5 py-4 text-white shadow-soft sm:-right-5">
+                        <p class="font-display text-sm font-semibold">Md. Abdul Jalil</p>
+                        <p class="mt-1 text-[0.58rem] font-semibold tracking-[0.18em] text-brand-100 uppercase">Managing Director</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="reveal reveal-right lg:col-span-7">
+                <x-section-heading
+                    theme="dark"
+                    eyebrow="A message from our Managing Director"
+                    title="Every order carries our name, our people and our promise."
+                />
+
+                <div class="mt-6 space-y-4 text-sm leading-relaxed text-white/60 sm:text-base">
+                    <p>
+                        Since the day we opened our doors, our goal has been simple: to build an apparel company that global brands can rely on without second-guessing. That means honest communication, consistent quality and respect for the people who make our products.
+                    </p>
+                    <p>
+                        When you work with Hibat Apparels, you work directly with the people responsible for your order - from the first sample to the final shipment. If there is ever anything we can do better, I invite you to reach out to me personally.
+                    </p>
+                </div>
+
+                <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                    <a href="tel:+8801816880452" class="group flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 transition hover:border-brand-300/40 hover:bg-white/10">
+                        <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-500/20 text-brand-200 transition group-hover:bg-brand-500 group-hover:text-white">
+                            <x-icon name="phone" class="h-4 w-4" />
+                        </span>
+                        <span class="min-w-0">
+                            <span class="block text-[0.58rem] font-semibold tracking-[0.18em] text-white/40 uppercase">Call directly</span>
+                            <span class="mt-0.5 block text-sm font-semibold text-white">+880 1816 880452</span>
+                        </span>
+                    </a>
+
+                    <a href="mailto:jalil@hibatapparels.com" class="group flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 transition hover:border-brand-300/40 hover:bg-white/10">
+                        <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-500/20 text-brand-200 transition group-hover:bg-brand-500 group-hover:text-white">
+                            <x-icon name="mail" class="h-4 w-4" />
+                        </span>
+                        <span class="min-w-0">
+                            <span class="block text-[0.58rem] font-semibold tracking-[0.18em] text-white/40 uppercase">Email</span>
+                            <span class="mt-0.5 block break-all text-sm font-semibold text-white">jalil@hibatapparels.com</span>
+                        </span>
+                    </a>
                 </div>
             </div>
         </div>

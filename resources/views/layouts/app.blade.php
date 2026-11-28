@@ -31,7 +31,7 @@
 
         @stack('head')
     </head>
-    <body class="bg-cream text-ink antialiased">
+    <body class="overflow-x-clip bg-cream text-ink antialiased">
         <div id="scroll-progress" aria-hidden="true"></div>
 
         <a href="#main-content" class="skip-link rounded-full bg-brand-600 px-5 py-3 text-sm font-semibold text-white shadow-soft">
