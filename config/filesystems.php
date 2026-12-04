@@ -50,7 +50,7 @@ return [
         'social' => [
             'driver' => 'local',
             'root' => public_path('images/socials'),
-            'url' => rtrim(env('APP_URL', 'http://localhost'), '/').'/images/socials',
+            'url' => '/images/socials',
             'visibility' => 'public',
             'throw' => false,
             'report' => false,

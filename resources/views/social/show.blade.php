@@ -18,13 +18,21 @@
                 <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4">
                     @foreach ($images as $image)
                         <figure class="overflow-hidden rounded-2xl bg-white shadow-card">
-                            <img
-                                src="{{ $image->publicUrl() }}"
-                                alt="{{ $category->label() }} gallery image {{ $images->firstItem() + $loop->index }}"
-                                loading="lazy"
-                                decoding="async"
-                                class="aspect-square w-full object-cover"
+                            <button
+                                type="button"
+                                class="block w-full"
+                                data-social-lightbox-trigger
+                                data-social-lightbox-group="category-{{ $category->value }}"
+                                aria-label="Preview {{ $category->label() }} image {{ $images->firstItem() + $loop->index }}"
                             >
+                                <img
+                                    src="{{ $image->publicUrl() }}"
+                                    alt="{{ $category->label() }} gallery image {{ $images->firstItem() + $loop->index }}"
+                                    loading="lazy"
+                                    decoding="async"
+                                    class="aspect-square w-full object-cover"
+                                >
+                            </button>
                         </figure>
                     @endforeach
                 </div>
@@ -39,4 +47,6 @@
             @endif
         </div>
     </section>
+
+    @include('social.lightbox')
 @endsection

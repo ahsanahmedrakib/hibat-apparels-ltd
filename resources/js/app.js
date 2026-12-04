@@ -1,6 +1,90 @@
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 document.addEventListener('DOMContentLoaded', () => {
+    const lightbox = document.querySelector('[data-social-lightbox-dialog]');
+    const lightboxImage = lightbox?.querySelector('[data-social-lightbox-image]');
+    const lightboxCaption = lightbox?.querySelector('[data-social-lightbox-caption]');
+    const lightboxClose = lightbox?.querySelector('[data-social-lightbox-close]');
+    const lightboxPrevious = lightbox?.querySelector('[data-social-lightbox-previous]');
+    const lightboxNext = lightbox?.querySelector('[data-social-lightbox-next]');
+
+    if (
+        lightbox instanceof HTMLDialogElement
+        && lightboxImage instanceof HTMLImageElement
+        && lightboxCaption instanceof HTMLParagraphElement
+        && lightboxClose instanceof HTMLButtonElement
+        && lightboxPrevious instanceof HTMLButtonElement
+        && lightboxNext instanceof HTMLButtonElement
+    ) {
+        const imagesByGroup = new Map();
+        let activeImages = [];
+        let activeIndex = 0;
+
+        const showActiveImage = () => {
+            const activeTrigger = activeImages[activeIndex];
+            const image = activeTrigger?.querySelector('img');
+
+            if (!image) {
+                return;
+            }
+
+            lightboxImage.src = image.currentSrc || image.src;
+            lightboxImage.alt = image.alt;
+            lightboxCaption.textContent = image.alt;
+            lightboxPrevious.disabled = activeImages.length < 2;
+            lightboxNext.disabled = activeImages.length < 2;
+        };
+
+        const moveImage = (direction) => {
+            if (activeImages.length < 2) {
+                return;
+            }
+
+            activeIndex = (activeIndex + direction + activeImages.length) % activeImages.length;
+            showActiveImage();
+        };
+
+        document.querySelectorAll('[data-social-lightbox-trigger]').forEach((trigger) => {
+            const group = trigger.dataset.socialLightboxGroup;
+
+            if (!group) {
+                return;
+            }
+
+            if (!imagesByGroup.has(group)) {
+                imagesByGroup.set(group, []);
+            }
+
+            imagesByGroup.get(group).push(trigger);
+
+            trigger.addEventListener('click', () => {
+                activeImages = imagesByGroup.get(group);
+                activeIndex = activeImages.indexOf(trigger);
+                showActiveImage();
+                lightbox.showModal();
+                lightboxClose.focus();
+            });
+        });
+
+        lightboxClose.addEventListener('click', () => lightbox.close());
+        lightboxPrevious.addEventListener('click', () => moveImage(-1));
+        lightboxNext.addEventListener('click', () => moveImage(1));
+        lightbox.addEventListener('click', (event) => {
+            if (event.target === lightbox) {
+                lightbox.close();
+            }
+        });
+        lightbox.addEventListener('keydown', (event) => {
+            if (event.key === 'ArrowLeft') {
+                event.preventDefault();
+                moveImage(-1);
+            } else if (event.key === 'ArrowRight') {
+                event.preventDefault();
+                moveImage(1);
+            }
+        });
+    }
+
     document.querySelectorAll('[data-image-preview-input]').forEach((inputElement) => {
         const previewId = inputElement.dataset.imagePreviewTarget;
         const preview = previewId ? document.getElementById(previewId) : null;
