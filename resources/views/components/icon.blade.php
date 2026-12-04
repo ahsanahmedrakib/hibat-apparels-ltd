@@ -7,6 +7,7 @@
         'arrow-up-right' => '<path d="M7 17 17 7M9 7h8v8"/>',
         'arrow-down' => '<path d="M12 4v15m0 0 6-6m-6 6-6-6"/>',
         'chevron-down' => '<path d="m6 9 6 6 6-6"/>',
+        'chevron-left' => '<path d="m15 6-6 6 6 6"/>',
         'chevron-right' => '<path d="m9 6 6 6-6 6"/>',
         'menu' => '<path d="M4 7h16M4 12h16M4 17h16"/>',
         'close' => '<path d="M6 6l12 12M18 6 6 18"/>',

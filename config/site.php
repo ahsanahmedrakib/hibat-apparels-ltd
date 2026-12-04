@@ -19,34 +19,25 @@ return [
 
     'hero_slides' => [
         [
-            'eyebrow' => 'Building a sustainable supply chain',
+            'eyebrow' => 'Best apparel solutions for',
             'title_lines' => [
-                ['text' => 'Your reliable partner for', 'class' => 'block text-base sm:text-lg lg:text-xl font-medium normal-case tracking-normal text-brand-200'],
-                ['text' => 'Fashion, Sport', 'class' => 'block'],
-                ['text' => '& Outdoor Clothing.', 'class' => 'block text-brand-300'],
+                ['text' => "Women's", 'class' => 'block'],
             ],
-            'description' => 'From the first sketch to the final shipment, Hibat Apparels Ltd. delivers dependable apparel programmes with in-house manufacturing, certified compliance and a partner-first mindset.',
-            'image' => 'images/about/sustainability.jpg',
+            'image' => 'images/about/hero-1.jpg',
         ],
         [
-            'eyebrow' => 'Sustainable apparel for a better world',
+            'eyebrow' => 'Quality manufacturing for',
             'title_lines' => [
-                ['text' => 'Functional outerwear,', 'class' => 'block'],
-                ['text' => 'workwear', 'class' => 'block text-brand-300'],
-                ['text' => '& uniforms.', 'class' => 'block'],
+                ['text' => "Men's", 'class' => 'block'],
             ],
-            'description' => 'Technical garments engineered for hunting, active sport and hard-working teams - built to perform in the field, on site and every day.',
-            'image' => 'images/about/factory.jpg',
+            'image' => 'images/about/hero-2.jpg',
         ],
         [
-            'eyebrow' => 'Owned factory. Global reach.',
+            'eyebrow' => 'Premium outerwear collection',
             'title_lines' => [
-                ['text' => 'Designed in', 'class' => 'block'],
-                ['text' => 'Bangladesh,', 'class' => 'block text-brand-300'],
-                ['text' => 'delivered worldwide.', 'class' => 'block'],
+                ['text' => 'Jackets', 'class' => 'block'],
             ],
-            'description' => 'With offices in Dhaka and San Jose and an owned factory in Gazipur, we keep design, production, quality and logistics close to you.',
-            'image' => 'images/about/quality.jpg',
+            'image' => 'images/about/hero-3.jpg',
         ],
     ],
 

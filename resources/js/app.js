@@ -75,6 +75,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const dots = Array.from(slider.querySelectorAll('[data-dot]'));
         let currentSlide = 0;
         let autoplay;
+        let pointerStartX = null;
+        let pointerId = null;
 
         const showSlide = (index) => {
             currentSlide = (index + slides.length) % slides.length;
@@ -102,7 +104,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
 
-            autoplay = window.setInterval(() => showSlide(currentSlide + 1), 7000);
+            autoplay = window.setInterval(() => showSlide(currentSlide + 1), 5500);
         };
 
         slider.querySelectorAll('[data-hero-next]').forEach((button) => {
@@ -124,6 +126,39 @@ document.addEventListener('DOMContentLoaded', () => {
                 showSlide(Number(dot.dataset.index));
                 startAutoplay();
             });
+        });
+
+        slider.addEventListener('pointerdown', (event) => {
+            if (event.target.closest('button, a')) {
+                return;
+            }
+
+            pointerStartX = event.clientX;
+            pointerId = event.pointerId;
+            slider.setPointerCapture?.(event.pointerId);
+            stopAutoplay();
+        });
+
+        slider.addEventListener('pointerup', (event) => {
+            if (pointerStartX === null || pointerId !== event.pointerId) {
+                return;
+            }
+
+            const delta = event.clientX - pointerStartX;
+            pointerStartX = null;
+            pointerId = null;
+
+            if (Math.abs(delta) > 50) {
+                showSlide(currentSlide + (delta < 0 ? 1 : -1));
+            }
+
+            startAutoplay();
+        });
+
+        slider.addEventListener('pointercancel', () => {
+            pointerStartX = null;
+            pointerId = null;
+            startAutoplay();
         });
 
         slider.addEventListener('mouseenter', stopAutoplay);

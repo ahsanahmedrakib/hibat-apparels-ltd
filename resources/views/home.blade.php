@@ -14,7 +14,7 @@
         $certifications = config('site.certifications');
     @endphp
 
-    <section data-hero-slider class="hero-slider relative isolate grid min-h-[115svh] overflow-hidden bg-brand-950 sm:min-h-[92vh]">
+    <section data-hero-slider class="group relative isolate grid min-h-[78svh] touch-pan-y overflow-hidden bg-brand-950 select-none sm:min-h-[88vh]">
         @foreach ($slides as $slide)
             <div
                 data-slide
@@ -22,82 +22,68 @@
                 aria-hidden="{{ $loop->first ? 'false' : 'true' }}"
                 @if (! $loop->first) inert @endif
             >
-                <div class="hero-bg absolute inset-0 bg-cover bg-center" style="background-image: url('{{ asset($slide['image']) }}')"></div>
-                <div class="absolute inset-0 bg-linear-to-r from-brand-950/95 via-brand-950/85 to-brand-950/35"></div>
-                <div class="absolute inset-0 bg-linear-to-t from-brand-950/85 via-transparent to-brand-950/30"></div>
+                <img
+                    src="{{ asset($slide['image']) }}"
+                    alt=""
+                    aria-hidden="true"
+                    draggable="false"
+                    class="hero-bg absolute inset-0 h-full w-full object-cover object-center"
+                >
+                <div class="absolute inset-0 bg-black/40"></div>
+                <div class="absolute inset-0 bg-linear-to-r from-black/25 via-transparent to-black/25"></div>
 
-                <div class="shell relative flex min-h-[115svh] flex-col justify-center pt-16 pb-44 sm:min-h-[92vh] sm:pt-24 sm:pb-32">
-                    <div class="max-w-4xl">
-                        <span class="hero-anim eyebrow eyebrow-light max-w-full text-[0.6rem] leading-relaxed tracking-[0.14em] sm:text-[0.7rem] sm:tracking-[0.22em]" style="--d: 0ms">{{ $slide['eyebrow'] }}</span>
-
-                        <h1 class="hero-anim mt-5 font-display text-[1.85rem] leading-[1.02] font-bold tracking-tight text-white uppercase text-shadow-hero sm:mt-6 sm:text-6xl lg:text-7xl xl:text-[5.1rem]" style="--d: 120ms">
+                <div class="shell relative flex min-h-[78svh] items-center justify-center py-24 text-center sm:min-h-[88vh] sm:py-28">
+                    <div class="mx-auto max-w-5xl px-10 sm:px-14">
+                        <p class="hero-anim hero-eyebrow text-xs font-semibold tracking-[0.35em] text-white/90 uppercase sm:text-sm" style="--d: 100ms">
+                            {{ $slide['eyebrow'] }}
+                        </p>
+                        <h1 class="hero-anim hero-title mt-4 font-display text-5xl leading-[0.95] font-extrabold tracking-tight text-white uppercase sm:text-7xl lg:text-[8.5rem]" style="--d: 320ms">
                             @foreach ($slide['title_lines'] as $line)
                                 <span class="{{ $line['class'] }}">{{ $line['text'] }}</span>
                             @endforeach
                         </h1>
-
-                        <p class="hero-anim mt-5 max-w-xl text-sm leading-relaxed text-white/70 sm:mt-7 sm:text-base lg:text-lg" style="--d: 240ms">
-                            {{ $slide['description'] }}
-                        </p>
-
-                        <div class="hero-anim mt-7 flex flex-col items-stretch gap-3 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center" style="--d: 360ms">
-                            <x-button :href="route('products')" variant="light" size="lg">
-                                Explore our products
-                                <x-icon name="arrow-right" class="h-4 w-4 transition group-hover:translate-x-1" />
-                            </x-button>
-                            <x-button :href="route('contact')" variant="ghost-light" size="lg">
-                                Get a quote
-                            </x-button>
-                        </div>
-
-                        <div class="hero-anim mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 sm:mt-10 sm:gap-x-7" style="--d: 480ms">
-                            @foreach (['Owned factory', 'Verified compliance', 'Global delivery'] as $point)
-                                <span class="inline-flex items-center gap-2 text-[0.62rem] font-semibold tracking-[0.14em] text-white/75 uppercase sm:text-[0.68rem] sm:tracking-[0.16em]">
-                                    <span class="grid h-5 w-5 place-items-center rounded-full bg-brand-500/25 text-brand-200">
-                                        <x-icon name="check" class="h-3 w-3" />
-                                    </span>
-                                    {{ $point }}
-                                </span>
-                            @endforeach
+                        <div class="hero-anim mt-10 sm:mt-12" style="--d: 560ms">
+                            <a
+                                href="{{ route('products') }}"
+                                class="inline-flex items-center bg-brand-600 px-9 py-4 text-sm font-semibold tracking-[0.08em] text-white uppercase transition duration-300 hover:bg-brand-500"
+                            >
+                                Discover More
+                            </a>
                         </div>
                     </div>
                 </div>
             </div>
         @endforeach
 
-        <div class="absolute inset-x-0 bottom-0 z-20 bg-linear-to-t from-brand-950/80 via-brand-950/25 to-transparent pt-14">
-            <div class="shell flex items-end justify-between gap-4 pb-8 sm:pb-10">
-                <div class="flex items-center gap-2">
-                    @foreach ($slides as $slide)
-                        <button
-                            type="button"
-                            data-dot
-                            data-index="{{ $loop->index }}"
-                            @class(['hero-dot', 'is-active' => $loop->first])
-                            aria-label="Go to slide {{ $loop->iteration }}"
-                            aria-pressed="{{ $loop->first ? 'true' : 'false' }}"
-                        ></button>
-                    @endforeach
-                </div>
+        <button
+            type="button"
+            data-hero-prev
+            aria-label="Previous slide"
+            class="absolute top-1/2 left-3 z-20 grid h-10 w-10 -translate-y-1/2 place-items-center border border-white/35 bg-black/10 text-white/90 transition hover:border-brand-500 hover:bg-brand-600 hover:text-white sm:left-4 sm:h-12 sm:w-12 lg:left-8"
+        >
+            <x-icon name="chevron-left" class="h-5 w-5" />
+        </button>
+        <button
+            type="button"
+            data-hero-next
+            aria-label="Next slide"
+            class="absolute top-1/2 right-3 z-20 grid h-10 w-10 -translate-y-1/2 place-items-center border border-white/35 bg-black/10 text-white/90 transition hover:border-brand-500 hover:bg-brand-600 hover:text-white sm:right-4 sm:h-12 sm:w-12 lg:right-8"
+        >
+            <x-icon name="chevron-right" class="h-5 w-5" />
+        </button>
 
-                <div class="flex items-center gap-2">
+        <div class="absolute inset-x-0 bottom-0 z-20 pb-8">
+            <div class="shell flex items-center justify-center gap-3">
+                @foreach ($slides as $slide)
                     <button
                         type="button"
-                        data-hero-prev
-                        aria-label="Previous slide"
-                        class="grid h-10 w-10 place-items-center rounded-full border border-white/25 text-white transition hover:border-white hover:bg-white hover:text-brand-700 sm:h-11 sm:w-11"
-                    >
-                        <x-icon name="arrow-left" class="h-4 w-4" />
-                    </button>
-                    <button
-                        type="button"
-                        data-hero-next
-                        aria-label="Next slide"
-                        class="grid h-10 w-10 place-items-center rounded-full border border-white/25 text-white transition hover:border-white hover:bg-white hover:text-brand-700 sm:h-11 sm:w-11"
-                    >
-                        <x-icon name="arrow-right" class="h-4 w-4" />
-                    </button>
-                </div>
+                        data-dot
+                        data-index="{{ $loop->index }}"
+                        @class(['hero-dot', 'is-active' => $loop->first])
+                        aria-label="Go to slide {{ $loop->iteration }}"
+                        aria-pressed="{{ $loop->first ? 'true' : 'false' }}"
+                    ></button>
+                @endforeach
             </div>
         </div>
     </section>

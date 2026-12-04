@@ -78,17 +78,39 @@
 
 @keyframes kenburns {
     from {
-        transform: scale(1.02);
+        transform: scale(1);
     }
     to {
-        transform: scale(1.16);
+        transform: scale(1.12);
     }
 }
 
-@keyframes heroRise {
+@keyframes heroFadeDown {
     from {
         opacity: 0;
-        transform: translateY(30px);
+        transform: translateY(-24px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes heroZoomIn {
+    from {
+        opacity: 0;
+        transform: scale(0.92);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes heroFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
     }
     to {
         opacity: 1;
@@ -310,8 +332,8 @@
     visibility: hidden;
     pointer-events: none;
     transition:
-        opacity 1.1s ease,
-        visibility 0s linear 1.1s;
+        opacity 0.9s ease,
+        visibility 0s linear 0.9s;
 }
 
 .hero-slide.is-active {
@@ -319,34 +341,47 @@
     visibility: visible;
     pointer-events: auto;
     transition:
-        opacity 1.1s ease,
+        opacity 0.9s ease,
         visibility 0s;
 }
 
 .hero-slide .hero-bg {
-    transform: scale(1.08);
+    transform: scale(1);
 }
 
 .hero-slide.is-active .hero-bg {
-    animation: kenburns 9s ease-out forwards;
+    animation: kenburns 8s ease-out forwards;
 }
 
 .hero-slide .hero-anim {
     opacity: 0;
-    transform: translateY(28px);
 }
 
-.hero-slide.is-active .hero-anim {
-    animation: heroRise 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+.hero-slide.is-active .hero-eyebrow {
+    animation: heroFadeDown 0.8s ease forwards;
+    animation-delay: var(--d, 0ms);
+}
+
+.hero-slide.is-active .hero-title {
+    animation: heroZoomIn 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation-delay: var(--d, 0ms);
+}
+
+.hero-slide.is-active .hero-anim:not(.hero-eyebrow):not(.hero-title) {
+    animation: heroFadeUp 0.8s ease forwards;
     animation-delay: var(--d, 0ms);
 }
 
 .hero-dot {
-    @apply h-1.5 w-7 rounded-full bg-white/30 transition-all duration-500;
+    @apply h-2.5 w-2.5 rounded-full border border-white/70 bg-transparent transition-all duration-300;
+}
+
+.hero-dot:hover {
+    @apply bg-white/40;
 }
 
 .hero-dot.is-active {
-    @apply w-12 bg-white;
+    @apply border-brand-400 bg-brand-400;
 }
 
 /* Header */
