@@ -24,9 +24,9 @@ class SocialImageSeeder extends Seeder
                 throw new RuntimeException('Unable to read the starter image for '.$category->label().'.');
             }
 
-            $path = 'social/'.$category->value.'/'.basename($sourcePath);
+            $path = $category->value.'/'.basename($sourcePath);
 
-            if (! Storage::disk('public')->put($path, $imageContents)) {
+            if (! Storage::disk('social')->put($path, $imageContents)) {
                 throw new RuntimeException('Unable to store the starter image for '.$category->label().'.');
             }
 

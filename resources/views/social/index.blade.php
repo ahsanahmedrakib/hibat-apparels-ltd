@@ -22,7 +22,7 @@
                     >
                         <div class="overflow-hidden">
                             <img
-                                src="{{ $item['cover_path'] ? Storage::disk('public')->url($item['cover_path']) : asset($item['category']->placeholderImage()) }}"
+                                src="{{ $item['cover_url'] ?? asset($item['category']->placeholderImage()) }}"
                                 alt="{{ $item['category']->label() }}"
                                 loading="lazy"
                                 decoding="async"

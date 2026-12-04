@@ -19,7 +19,7 @@
                     @foreach ($images as $image)
                         <figure class="overflow-hidden rounded-2xl bg-white shadow-card">
                             <img
-                                src="{{ Storage::disk('public')->url($image->path) }}"
+                                src="{{ $image->publicUrl() }}"
                                 alt="{{ $category->label() }} gallery image {{ $images->firstItem() + $loop->index }}"
                                 loading="lazy"
                                 decoding="async"

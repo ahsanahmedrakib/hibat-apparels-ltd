@@ -27,6 +27,7 @@ Route::prefix('admin')
         Route::get('/contact-messages', [AdminContactMessageController::class, 'index'])->name('contact-messages.index');
         Route::get('/social-images', [AdminSocialImageController::class, 'index'])->name('social-images.index');
         Route::post('/social-images', [AdminSocialImageController::class, 'store'])->name('social-images.store');
+        Route::delete('/social-images/{socialImage}', [AdminSocialImageController::class, 'destroy'])->name('social-images.destroy');
         Route::post('/logout', [AdminSessionController::class, 'destroy'])->name('logout');
     });
 

@@ -11,15 +11,15 @@ class SocialGalleryController extends Controller
     public function index(): View
     {
         $categories = collect(SocialCategory::cases())->map(function (SocialCategory $category): array {
-            $coverPath = SocialImage::query()
+            $coverImage = SocialImage::query()
                 ->where('category', $category->value)
                 ->orderByDesc('created_at')
                 ->orderByDesc('id')
-                ->value('path');
+                ->first();
 
             return [
                 'category' => $category,
-                'cover_path' => $coverPath,
+                'cover_url' => $coverImage?->publicUrl(),
             ];
         });
 

@@ -47,6 +47,15 @@ return [
             'report' => false,
         ],
 
+        'social' => [
+            'driver' => 'local',
+            'root' => public_path('images/socials'),
+            'url' => rtrim(env('APP_URL', 'http://localhost'), '/').'/images/socials',
+            'visibility' => 'public',
+            'throw' => false,
+            'report' => false,
+        ],
+
         's3' => [
             'driver' => 's3',
             'key' => env('AWS_ACCESS_KEY_ID'),

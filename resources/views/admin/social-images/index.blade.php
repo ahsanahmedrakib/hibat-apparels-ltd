@@ -77,17 +77,33 @@
                     @foreach ($images as $image)
                         <article class="overflow-hidden rounded-2xl border border-brand-900/10 bg-white shadow-card">
                             <img
-                                src="{{ Storage::disk('public')->url($image->path) }}"
+                                src="{{ $image->publicUrl() }}"
                                 alt="{{ $image->category->label() }}"
                                 loading="lazy"
                                 decoding="async"
                                 class="aspect-4/3 w-full object-cover"
                             >
                             <div class="flex items-center justify-between gap-3 px-4 py-3">
-                                <span class="text-sm font-semibold text-brand-950">{{ $image->category->label() }}</span>
-                                <time class="text-xs text-ink/50" datetime="{{ $image->created_at->toAtomString() }}">
-                                    {{ $image->created_at->format('M j, Y') }}
-                                </time>
+                                <div>
+                                    <span class="text-sm font-semibold text-brand-950">{{ $image->category->label() }}</span>
+                                    <time class="mt-1 block text-xs text-ink/50" datetime="{{ $image->created_at->toAtomString() }}">
+                                        {{ $image->created_at->format('M j, Y') }}
+                                    </time>
+                                </div>
+                                <form
+                                    method="POST"
+                                    action="{{ route('admin.social-images.destroy', $image) }}"
+                                    onsubmit="return confirm('Delete this image permanently?')"
+                                >
+                                    @csrf
+                                    @method('DELETE')
+                                    <button
+                                        type="submit"
+                                        class="rounded-lg px-3 py-2 text-sm font-medium text-red-700 transition hover:bg-red-50"
+                                    >
+                                        Delete
+                                    </button>
+                                </form>
                             </div>
                         </article>
                     @endforeach
