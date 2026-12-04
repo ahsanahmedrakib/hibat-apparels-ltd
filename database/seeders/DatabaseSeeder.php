@@ -28,7 +28,6 @@ class DatabaseSeeder extends Seeder
 
         $this->call([
             AdminUserSeeder::class,
-            SocialImageSeeder::class,
         ]);
     }
 }

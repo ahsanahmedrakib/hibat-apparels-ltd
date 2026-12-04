@@ -50,9 +50,16 @@
                         type="file"
                         accept=".jpg,.jpeg,.png,.webp"
                         required
+                        data-image-preview-input
+                        data-image-preview-target="new-social-image-preview"
                         class="block w-full rounded-xl border border-brand-900/15 bg-cream px-4 py-2.5 text-sm text-ink file:mr-4 file:rounded-lg file:border-0 file:bg-brand-50 file:px-3 file:py-2 file:text-xs file:font-semibold file:text-brand-700"
                     >
                     <p class="mt-2 text-xs text-ink/50">JPG, PNG or WebP, up to 10 MB.</p>
+                    <img
+                        id="new-social-image-preview"
+                        alt="Selected image preview"
+                        class="hidden mt-4 max-h-64 w-full rounded-2xl object-contain"
+                    >
                     @error('image')
                         <p class="mt-2 text-sm text-red-700">{{ $message }}</p>
                     @enderror
@@ -77,6 +84,7 @@
                     @foreach ($images as $image)
                         <article class="overflow-hidden rounded-2xl border border-brand-900/10 bg-white shadow-card">
                             <img
+                                id="social-image-preview-{{ $image->id }}"
                                 src="{{ $image->publicUrl() }}"
                                 alt="{{ $image->category->label() }}"
                                 loading="lazy"
@@ -105,6 +113,34 @@
                                     </button>
                                 </form>
                             </div>
+                            <form
+                                method="POST"
+                                action="{{ route('admin.social-images.update', $image) }}"
+                                enctype="multipart/form-data"
+                                class="grid gap-3 border-t border-brand-900/10 p-4"
+                            >
+                                @csrf
+                                @method('PUT')
+                                <label for="replacement-image-{{ $image->id }}" class="text-sm font-medium text-brand-950">
+                                    Choose a replacement
+                                </label>
+                                <input
+                                    id="replacement-image-{{ $image->id }}"
+                                    name="image"
+                                    type="file"
+                                    accept=".jpg,.jpeg,.png,.webp"
+                                    required
+                                    data-image-preview-input
+                                    data-image-preview-target="social-image-preview-{{ $image->id }}"
+                                    class="block w-full rounded-xl border border-brand-900/15 bg-cream px-4 py-2.5 text-sm text-ink file:mr-4 file:rounded-lg file:border-0 file:bg-brand-50 file:px-3 file:py-2 file:text-xs file:font-semibold file:text-brand-700"
+                                >
+                                <button
+                                    type="submit"
+                                    class="inline-flex items-center justify-center rounded-full bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-700"
+                                >
+                                    Replace image
+                                </button>
+                            </form>
                         </article>
                     @endforeach
                 </div>
@@ -114,7 +150,7 @@
                 </div>
             @else
                 <p class="rounded-2xl border border-brand-900/10 bg-white px-5 py-8 text-center text-sm text-ink/60">
-                    No images uploaded yet.
+                    No images added yet.
                 </p>
             @endif
         </section>

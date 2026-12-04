@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Enums\SocialCategory;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Admin\ReplaceSocialImageRequest;
 use App\Http\Requests\Admin\StoreSocialImageRequest;
 use App\Models\SocialImage;
 use Illuminate\Contracts\View\View;
@@ -47,26 +48,50 @@ class SocialImageController extends Controller
             ->with('success', $category->label().' image uploaded successfully.');
     }
 
-    public function destroy(SocialImage $socialImage): RedirectResponse
+    public function update(ReplaceSocialImageRequest $request, SocialImage $socialImage): RedirectResponse
     {
-        $storagePath = $socialImage->storagePath();
-        $disk = Storage::disk('social');
+        $path = $request->file('image')->storePublicly($socialImage->category->value, 'social');
 
-        if (! $disk->exists($storagePath) && $storagePath !== $socialImage->path) {
-            $legacyDisk = Storage::disk('public');
-
-            if ($legacyDisk->exists($socialImage->path)) {
-                $disk = $legacyDisk;
-                $storagePath = $socialImage->path;
-            }
+        if ($path === false) {
+            throw new RuntimeException('Unable to store the replacement social image.');
         }
 
-        DB::transaction(function () use ($disk, $socialImage, $storagePath): void {
+        $previousLocation = $this->storedImageLocation($socialImage);
+
+        DB::transaction(function () use ($path, $previousLocation, $socialImage): void {
+            $socialImage->path = $path;
+
+            if (! $socialImage->save()) {
+                throw new RuntimeException('Unable to update the social image record.');
+            }
+
+            $previousDisk = Storage::disk($previousLocation['disk']);
+
+            if (
+                $previousDisk->exists($previousLocation['path'])
+                && ! $previousDisk->delete($previousLocation['path'])
+            ) {
+                throw new RuntimeException('Unable to delete the previous social image file.');
+            }
+        });
+
+        return redirect()
+            ->route('admin.social-images.index')
+            ->with('success', 'Social image replaced successfully.');
+    }
+
+    public function destroy(SocialImage $socialImage): RedirectResponse
+    {
+        $storageLocation = $this->storedImageLocation($socialImage);
+
+        DB::transaction(function () use ($socialImage, $storageLocation): void {
             if (! $socialImage->delete()) {
                 throw new RuntimeException('Unable to delete the social image record.');
             }
 
-            if ($disk->exists($storagePath) && ! $disk->delete($storagePath)) {
+            $disk = Storage::disk($storageLocation['disk']);
+
+            if ($disk->exists($storageLocation['path']) && ! $disk->delete($storageLocation['path'])) {
                 throw new RuntimeException('Unable to delete the social image file.');
             }
         });
@@ -74,5 +99,26 @@ class SocialImageController extends Controller
         return redirect()
             ->route('admin.social-images.index')
             ->with('success', 'Social image deleted successfully.');
+    }
+
+    /**
+     * @return array{disk: string, path: string}
+     */
+    private function storedImageLocation(SocialImage $socialImage): array
+    {
+        $storagePath = $socialImage->storagePath();
+
+        if (Storage::disk('social')->exists($storagePath)) {
+            return ['disk' => 'social', 'path' => $storagePath];
+        }
+
+        if (
+            $storagePath !== $socialImage->path
+            && Storage::disk('public')->exists($socialImage->path)
+        ) {
+            return ['disk' => 'public', 'path' => $socialImage->path];
+        }
+
+        return ['disk' => 'social', 'path' => $storagePath];
     }
 }

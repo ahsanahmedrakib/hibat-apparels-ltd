@@ -1,6 +1,33 @@
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('[data-image-preview-input]').forEach((inputElement) => {
+        const previewId = inputElement.dataset.imagePreviewTarget;
+        const preview = previewId ? document.getElementById(previewId) : null;
+
+        if (!(inputElement instanceof HTMLInputElement) || !(preview instanceof HTMLImageElement)) {
+            return;
+        }
+
+        let previewUrl = null;
+
+        inputElement.addEventListener('change', () => {
+            const file = inputElement.files?.[0];
+
+            if (!file) {
+                return;
+            }
+
+            if (previewUrl) {
+                URL.revokeObjectURL(previewUrl);
+            }
+
+            previewUrl = URL.createObjectURL(file);
+            preview.src = previewUrl;
+            preview.classList.remove('hidden');
+        });
+    });
+
     const revealElements = document.querySelectorAll('.reveal');
 
     if ('IntersectionObserver' in window && revealElements.length > 0) {
