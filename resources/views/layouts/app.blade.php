@@ -46,6 +46,8 @@
 
         @include('partials.footer')
 
+        @include('partials.social-rail')
+
         <button
             id="back-to-top"
             type="button"

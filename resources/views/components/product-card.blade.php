@@ -5,7 +5,7 @@
     class="product-card group relative block overflow-hidden rounded-3xl bg-brand-950 shadow-card focus-visible:outline-none"
     aria-label="{{ $product['name'] }} - view product category"
 >
-    <div class="product-media relative aspect-[4/3] overflow-hidden">
+    <div class="product-media relative aspect-4/3 overflow-hidden">
         <img
             src="{{ asset($product['image']) }}"
             alt="{{ $product['name'] }} manufactured by {{ config('site.name') }}"
@@ -14,7 +14,7 @@
             class="h-full w-full object-cover opacity-95"
         >
 
-        <div class="absolute inset-0 bg-gradient-to-t from-brand-950 via-brand-950/55 to-brand-950/5"></div>
+        <div class="absolute inset-0 bg-linear-to-t from-brand-950 via-brand-950/55 to-brand-950/5"></div>
 
         <div class="absolute inset-x-0 top-0 flex items-center justify-between p-4 sm:p-5">
             <span class="grid h-10 w-10 place-items-center rounded-full glass-dark text-white sm:h-11 sm:w-11">

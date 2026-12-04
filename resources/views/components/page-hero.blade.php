@@ -14,7 +14,7 @@
         loading="eager"
         decoding="async"
     >
-    <div class="absolute inset-0 bg-gradient-to-r from-brand-950 via-brand-950/92 to-brand-950/55"></div>
+    <div class="absolute inset-0 bg-linear-to-r from-brand-950 via-brand-950/92 to-brand-950/55"></div>
     <div class="absolute inset-0 pattern-grid opacity-25"></div>
     <div class="absolute -top-24 -right-16 h-72 w-72 rounded-full bg-brand-500/20 blur-3xl"></div>
 

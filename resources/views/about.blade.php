@@ -24,12 +24,12 @@
 
         <div class="shell relative grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
             <div class="reveal reveal-left relative">
-                <div class="overflow-hidden rounded-[2rem] shadow-card">
+                <div class="overflow-hidden rounded-4xl shadow-card">
                     <img
                         src="{{ asset('images/about/factory.jpg') }}"
                         alt="Inside the Hibat Apparels factory in Gazipur"
                         loading="lazy"
-                        class="aspect-[4/3] w-full object-cover"
+                        class="aspect-4/3 w-full object-cover"
                     >
                 </div>
 
@@ -194,12 +194,12 @@
             </div>
 
             <div class="reveal reveal-right relative">
-                <div class="overflow-hidden rounded-[2rem] shadow-card">
+                <div class="overflow-hidden rounded-4xl shadow-card">
                     <img
                         src="{{ asset('images/about/quality.jpg') }}"
                         alt="Inspecting finished garments"
                         loading="lazy"
-                        class="aspect-[4/3] w-full object-cover"
+                        class="aspect-4/3 w-full object-cover"
                     >
                 </div>
                 <div class="absolute -bottom-6 -left-4 rounded-2xl border border-brand-900/10 bg-white px-5 py-4 shadow-card sm:-left-6">
@@ -228,7 +228,7 @@
             />
 
             <div class="relative mx-auto mt-14 max-w-3xl">
-                <div class="absolute top-3 bottom-3 left-[calc(1.5rem-1px)] w-0.5 timeline-line"></div>
+                <div class="absolute top-3 bottom-3 left-5.75 w-0.5 timeline-line"></div>
 
                 @foreach ($process as $step)
                     <div class="reveal reveal-up relative flex gap-5 pb-10 last:pb-0" style="--reveal-delay: {{ $loop->index * 80 }}ms">
@@ -261,7 +261,7 @@
                         <span class="grid h-11 w-11 place-items-center rounded-full bg-brand-50 text-brand-600">
                             <x-icon name="shield" class="h-5 w-5" />
                         </span>
-                        <span class="text-[0.66rem] font-semibold tracking-[0.1em] text-ink/65 uppercase">{{ $certification['name'] }}</span>
+                        <span class="text-[0.66rem] font-semibold tracking-widest text-ink/65 uppercase">{{ $certification['name'] }}</span>
                     </div>
                 @endforeach
             </div>

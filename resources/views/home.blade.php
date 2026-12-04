@@ -23,8 +23,8 @@
                 @if (! $loop->first) inert @endif
             >
                 <div class="hero-bg absolute inset-0 bg-cover bg-center" style="background-image: url('{{ asset($slide['image']) }}')"></div>
-                <div class="absolute inset-0 bg-gradient-to-r from-brand-950/95 via-brand-950/85 to-brand-950/35"></div>
-                <div class="absolute inset-0 bg-gradient-to-t from-brand-950/85 via-transparent to-brand-950/30"></div>
+                <div class="absolute inset-0 bg-linear-to-r from-brand-950/95 via-brand-950/85 to-brand-950/35"></div>
+                <div class="absolute inset-0 bg-linear-to-t from-brand-950/85 via-transparent to-brand-950/30"></div>
 
                 <div class="shell relative flex min-h-[115svh] flex-col justify-center pt-16 pb-44 sm:min-h-[92vh] sm:pt-24 sm:pb-32">
                     <div class="max-w-4xl">
@@ -65,7 +65,7 @@
             </div>
         @endforeach
 
-        <div class="absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-brand-950/80 via-brand-950/25 to-transparent pt-14">
+        <div class="absolute inset-x-0 bottom-0 z-20 bg-linear-to-t from-brand-950/80 via-brand-950/25 to-transparent pt-14">
             <div class="shell flex items-end justify-between gap-4 pb-8 sm:pb-10">
                 <div class="flex items-center gap-2">
                     @foreach ($slides as $slide)
@@ -145,12 +145,12 @@
 
         <div class="shell relative grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
             <div class="reveal reveal-left relative">
-                <div class="overflow-hidden rounded-[2rem] shadow-card">
+                <div class="overflow-hidden rounded-4xl shadow-card">
                     <img
                         src="{{ asset('images/about/factory.jpg') }}"
                         alt="Hibat Apparels production floor in Gazipur"
                         loading="lazy"
-                        class="aspect-[4/3] w-full object-cover"
+                        class="aspect-4/3 w-full object-cover"
                     >
                 </div>
 
@@ -196,7 +196,7 @@
                         More about us
                         <x-icon name="arrow-right" class="h-4 w-4 transition group-hover:translate-x-1" />
                     </x-button>
-                    <x-button :href="route('locations')" variant="outline" size="md">
+                    <x-button :href="route('contact').'#locations'" variant="outline" size="md">
                         Our locations
                     </x-button>
                 </div>
@@ -211,15 +211,15 @@
         <div class="shell relative grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
             <div class="reveal reveal-left lg:col-span-5">
                 <div class="relative mx-auto max-w-md lg:max-w-none">
-                    <div class="absolute -top-4 -left-4 h-full w-full rounded-[2rem] border border-white/10 bg-white/5" aria-hidden="true"></div>
+                    <div class="absolute -top-4 -left-4 h-full w-full rounded-4xl border border-white/10 bg-white/5" aria-hidden="true"></div>
 
-                    <div class="relative overflow-hidden rounded-[2rem] bg-brand-100 shadow-card">
+                    <div class="relative overflow-hidden rounded-4xl bg-brand-100 shadow-card">
                         <img
                             src="{{ asset('images/teams/abdul-jalil.png') }}"
                             alt="Md. Abdul Jalil, Managing Director of Hibat Apparels Ltd."
                             loading="lazy"
                             decoding="async"
-                            class="aspect-[4/5] w-full object-cover object-top"
+                            class="aspect-4/5 w-full object-cover object-top"
                         >
                     </div>
 
@@ -253,7 +253,23 @@
                         </span>
                         <span class="min-w-0">
                             <span class="block text-[0.58rem] font-semibold tracking-[0.18em] text-white/40 uppercase">Call directly</span>
-                            <span class="mt-0.5 block text-sm font-semibold text-white">+880 1816 880452</span>
+                            <span class="mt-0.5 block text-sm font-semibold text-white">{{ config('site.phone') }}</span>
+                        </span>
+                    </a>
+
+                    <a
+                        href="https://wa.me/{{ config('site.whatsapp') }}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Chat on WhatsApp"
+                        class="group flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 transition hover:border-brand-300/40 hover:bg-white/10"
+                    >
+                        <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#25D366]/15 text-[#25D366] transition group-hover:bg-[#25D366] group-hover:text-white">
+                            <x-icon name="whatsapp" class="h-4 w-4" />
+                        </span>
+                        <span class="min-w-0">
+                            <span class="block text-[0.58rem] font-semibold tracking-[0.18em] text-white/40 uppercase">WhatsApp</span>
+                            <span class="mt-0.5 block text-sm font-semibold text-white">{{ config('site.phone') }}</span>
                         </span>
                     </a>
 
@@ -296,7 +312,7 @@
                 <div class="reveal reveal-up" style="--reveal-delay: 0ms">
                     <a
                         href="{{ route('contact') }}"
-                        class="group flex h-full min-h-[280px] flex-col justify-between overflow-hidden rounded-3xl bg-brand-950 p-6 text-white shadow-card"
+                        class="group flex h-full min-h-70 flex-col justify-between overflow-hidden rounded-3xl bg-brand-950 p-6 text-white shadow-card"
                     >
                         <div class="flex items-center justify-between">
                             <span class="grid h-11 w-11 place-items-center rounded-full glass-dark text-brand-200">
@@ -318,7 +334,7 @@
                 </div>
 
                 <div class="reveal reveal-up" style="--reveal-delay: 90ms">
-                    <div class="flex h-full min-h-[280px] flex-col justify-between rounded-3xl border border-brand-900/10 bg-cream p-6 shadow-card">
+                    <div class="flex h-full min-h-70 flex-col justify-between rounded-3xl border border-brand-900/10 bg-cream p-6 shadow-card">
                         <div class="flex items-center justify-between">
                             <span class="text-[0.62rem] font-semibold tracking-[0.2em] text-brand-600 uppercase">Our process</span>
                             <x-icon name="layers" class="h-5 w-5 text-brand-400" />
@@ -438,7 +454,7 @@
                     @foreach (array_merge($certifications, $certifications) as $certification)
                         <div class="mx-2 flex items-center gap-2.5 rounded-full border border-white/10 bg-white/5 px-5 py-2.5">
                             <x-icon name="shield" class="h-4 w-4 text-brand-300" />
-                            <span class="text-[0.68rem] font-semibold tracking-[0.16em] whitespace-nowrap text-white/65 uppercase">
+                            <span class="text-sm font-semibold tracking-[0.14em] whitespace-nowrap text-white/65 uppercase sm:text-base">
                                 {{ $certification['name'] }}
                             </span>
                         </div>
@@ -459,7 +475,7 @@
                     description="Three offices, one team. We coordinate design, manufacturing and delivery across Bangladesh and the United States."
                 />
 
-                <x-button :href="route('locations')" variant="outline" size="md" class="reveal reveal-right shrink-0">
+                <x-button :href="route('contact').'#locations'" variant="outline" size="md" class="reveal reveal-right shrink-0">
                     Explore locations
                     <x-icon name="arrow-right" class="h-4 w-4 transition group-hover:translate-x-1" />
                 </x-button>
@@ -468,7 +484,7 @@
             <div class="mt-12 grid gap-4 sm:gap-5 md:grid-cols-3">
                 @foreach ($locations as $location)
                     <a
-                        href="{{ route('locations') }}#{{ $location['slug'] }}"
+                        href="{{ route('contact') }}#{{ $location['slug'] }}"
                         class="reveal reveal-up group rounded-3xl border border-brand-900/10 bg-white p-6 shadow-card transition duration-300 hover:-translate-y-1.5 hover:border-brand-600/30"
                         style="--reveal-delay: {{ $loop->index * 90 }}ms"
                     >

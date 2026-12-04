@@ -66,7 +66,7 @@
             </div>
 
             <div class="reveal reveal-right lg:col-span-7">
-                <div class="rounded-[2rem] border border-brand-900/10 bg-white p-6 shadow-card sm:p-8 lg:p-10">
+                <div id="contact-form" class="scroll-mt-28 rounded-4xl border border-brand-900/10 bg-white p-6 shadow-card sm:p-8 lg:p-10">
                     <div class="flex items-start justify-between gap-4">
                         <div>
                             <p class="text-[0.62rem] font-semibold tracking-[0.2em] text-brand-500 uppercase">Send a message</p>
@@ -90,6 +90,8 @@
                             Please check the highlighted fields and try again.
                         </div>
                     @endif
+
+                    <div data-ajax-feedback class="mt-6 hidden" aria-live="polite"></div>
 
                     <form method="POST" action="{{ route('contact.store') }}" class="mt-7" data-submit-form>
                         @csrf
@@ -188,6 +190,7 @@
                         </div>
 
                         <x-button type="submit" size="lg" class="mt-6 w-full">
+                            <span data-submit-spinner class="hidden h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white"></span>
                             <span data-submit-label>Send message</span>
                             <x-icon name="send" class="h-4 w-4" />
                         </x-button>
@@ -219,4 +222,6 @@
             </div>
         </div>
     </section>
+
+    @include('partials.locations')
 @endsection

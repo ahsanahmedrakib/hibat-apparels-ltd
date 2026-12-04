@@ -16,7 +16,7 @@
         image="images/products/functional-outerwear.jpg"
     />
 
-    <div class="sticky top-[4.75rem] z-30 border-b border-brand-900/10 bg-white/95 backdrop-blur-md">
+    <div class="sticky top-19 z-30 border-b border-brand-900/10 bg-white/95 backdrop-blur-md">
         <div class="shell">
             <div class="no-scrollbar flex items-center gap-2 overflow-x-auto py-3">
                 @foreach ($products as $product)
@@ -57,13 +57,13 @@
         <section id="{{ $product['slug'] }}" class="section scroll-mt-32 {{ $loop->even ? 'bg-white' : '' }}">
             <div class="shell grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
                 <div class="relative reveal {{ $loop->even ? 'reveal-right lg:order-2' : 'reveal-left' }}">
-                    <div class="group overflow-hidden rounded-[2rem] shadow-card">
+                    <div class="group overflow-hidden rounded-4xl shadow-card">
                         <img
                             src="{{ asset($product['image']) }}"
                             alt="{{ $product['name'] }} manufactured by {{ config('site.name') }}"
                             loading="lazy"
                             decoding="async"
-                            class="aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-105"
+                            class="aspect-4/3 w-full object-cover transition duration-700 group-hover:scale-105"
                         >
                     </div>
 
@@ -128,7 +128,7 @@
 
     <section class="section bg-white">
         <div class="shell">
-            <div class="reveal reveal-zoom relative overflow-hidden rounded-[2rem] border border-brand-900/10 bg-cream p-7 sm:p-10 lg:p-14">
+            <div class="reveal reveal-zoom relative overflow-hidden rounded-4xl border border-brand-900/10 bg-cream p-7 sm:p-10 lg:p-14">
                 <div class="absolute -top-20 -right-20 h-56 w-56 rounded-full bg-brand-100/70 blur-2xl"></div>
 
                 <div class="relative grid gap-8 lg:grid-cols-12 lg:items-center">

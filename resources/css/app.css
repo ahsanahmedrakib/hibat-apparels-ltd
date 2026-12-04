@@ -413,6 +413,37 @@
     transition: width 0.08s linear;
 }
 
+/* Social rail */
+.social-rail {
+    position: fixed;
+    top: 50%;
+    right: 0.5rem;
+    z-index: 40;
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(16px, -50%);
+    transition:
+        opacity 0.4s ease,
+        transform 0.4s ease,
+        visibility 0s linear 0.4s;
+}
+
+.social-rail.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(0, -50%);
+    transition:
+        opacity 0.4s ease,
+        transform 0.4s ease,
+        visibility 0s;
+}
+
+@media (min-width: 640px) {
+    .social-rail {
+        right: 1rem;
+    }
+}
+
 /* Back to top */
 #back-to-top {
     opacity: 0;

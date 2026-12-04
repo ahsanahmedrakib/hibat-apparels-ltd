@@ -36,7 +36,7 @@
 </div>
 
 <header data-header class="site-header sticky top-0 z-50 border-b border-brand-900/10 bg-white">
-    <div class="shell flex min-h-[4.75rem] items-center justify-between gap-4">
+    <div class="shell flex min-h-19 items-center justify-between gap-4">
         <a href="{{ route('home') }}" class="group flex shrink-0 items-center gap-2.5" aria-label="{{ config('site.name') }} home">
             <img
                 src="{{ asset('images/hal-mark.png') }}"
@@ -73,7 +73,7 @@
                     <x-icon name="chevron-down" class="h-3.5 w-3.5" />
                 </a>
 
-                <div class="mega-menu absolute top-full left-1/2 z-50 w-[660px] max-w-[calc(100vw-3rem)] pt-4">
+                <div class="mega-menu absolute top-full left-1/2 z-50 w-165 max-w-[calc(100vw-3rem)] pt-4">
                     <div class="rounded-3xl border border-brand-900/10 bg-white p-3 shadow-2xl">
                         <div class="grid grid-cols-2 gap-1">
                             @foreach ($products as $product)
@@ -107,7 +107,8 @@
                 </div>
             </div>
 
-            <a href="{{ route('locations') }}" class="{{ $navLink }} {{ request()->routeIs('locations') ? $navActive : $navIdle }}">Locations</a>
+            <a href="{{ route('services') }}" class="{{ $navLink }} {{ request()->routeIs('services') ? $navActive : $navIdle }}">Our Services</a>
+
             <a href="{{ route('contact') }}" class="{{ $navLink }} {{ request()->routeIs('contact') ? $navActive : $navIdle }}">Contact</a>
         </nav>
 
@@ -160,7 +161,8 @@
                     </div>
                 </details>
 
-                <a href="{{ route('locations') }}" class="mt-1 rounded-2xl px-4 py-3 text-sm font-medium {{ request()->routeIs('locations') ? 'bg-brand-50 text-brand-700' : 'text-ink/80' }}">Locations</a>
+                <a href="{{ route('services') }}" class="rounded-2xl px-4 py-3 text-sm font-medium {{ request()->routeIs('services') ? 'bg-brand-50 text-brand-700' : 'text-ink/80' }}">Our Services</a>
+
                 <a href="{{ route('contact') }}" class="rounded-2xl px-4 py-3 text-sm font-medium {{ request()->routeIs('contact') ? 'bg-brand-50 text-brand-700' : 'text-ink/80' }}">Contact</a>
             </div>
 

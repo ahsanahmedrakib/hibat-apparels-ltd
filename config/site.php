@@ -7,6 +7,8 @@ return [
     'tagline' => 'Work together, Win together...',
     'description' => 'Hibat Apparels Ltd. is a Bangladesh-based apparel manufacturer and exporter of functional outerwear, workwear, uniforms, denim, twill and knitwear for global brands.',
     'email' => 'info@hibatapparels.com',
+    'phone' => '+880 1816 880452',
+    'whatsapp' => '8801816880452',
     'hours' => 'Saturday - Thursday: 10AM - 7PM (UTC +06:00)',
 
     'socials' => [
@@ -157,6 +159,7 @@ return [
             'address' => 'House #08, Road #04/A, Sector #15/G, Uttara, Dhaka',
             'roles' => ['Head Office', 'Merchandising', 'Design & Development', 'Sourcing'],
             'map' => 'House 08, Road 04/A, Sector 15/G, Uttara, Dhaka, Bangladesh',
+            'embed' => 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4365.62928812658!2d90.39593927593027!3d23.87837268385048!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755c5000d6da539%3A0xfe8fdbbd1c8439bc!2sHibat%20Apparels%20Ltd.!5e1!3m2!1sen!2sbd!4v1796381592604!5m2!1sen!2sbd',
             'icon' => 'office',
             'note' => 'Our commercial and product development hub, close to Dhaka airport and the countrys leading fabric and trim markets.',
         ],
@@ -168,6 +171,7 @@ return [
             'address' => 'Leadtime Apparels Ltd, Gazipura 27, Tongi, Gazipur',
             'roles' => ['Production', 'Quality Control', 'Sample Room', 'Finishing & Packing'],
             'map' => 'Leadtime Apparels Ltd, Gazipura 27, Tongi, Gazipur, Bangladesh',
+            'embed' => 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4364.2528758848175!2d90.37686819999999!3d23.9191462!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755c51fabc1004f%3A0x9bccd8abdfc0e005!2sLeadtime%20Apparels%20Ltd!5e1!3m2!1sen!2sbd!4v1796381703557!5m2!1sen!2sbd',
             'icon' => 'factory',
             'note' => 'Our owned production floor, where cutting, sewing, finishing and final inspection happen under one roof.',
         ],
@@ -185,6 +189,7 @@ return [
     ],
 
     'certifications' => [
+        ['name' => 'RSC', 'short' => 'RSC'],
         ['name' => 'OEKO-TEX Standard 100', 'short' => 'OEKO-TEX'],
         ['name' => 'amfori BSCI', 'short' => 'BSCI'],
         ['name' => 'GOTS', 'short' => 'GOTS'],
@@ -203,6 +208,34 @@ return [
         'Import handling and documentation',
         'Warehousing and centralised or decentralised delivery',
         'Excellent quality-price-performance ratio with in-house production',
+    ],
+
+    'service_groups' => [
+        [
+            'slug' => 'fresh-order',
+            'label' => 'A. FreshOrder',
+            'items' => [
+                ['name' => 'Design Development', 'image' => 'images/about/quality.jpg'],
+                ['name' => 'Research and Development', 'image' => 'images/about/company.jpg'],
+                ['name' => 'Production Sampling', 'image' => 'images/about/factory.jpg'],
+                ['name' => 'Material Sourcing', 'image' => 'images/products/twill.jpg'],
+                ['name' => 'Cost and Price Negotiation', 'image' => 'images/about/team.jpg'],
+                ['name' => 'Business Monitoring', 'image' => 'images/about/hero-2.jpg'],
+                ['name' => 'QA and Technical Support', 'image' => 'images/about/hero-1.jpg'],
+                ['name' => 'Shipping & Logistics', 'image' => 'images/about/hero-3.jpg'],
+                ['name' => 'On-Time Shipment', 'image' => 'images/products/backpacks.jpg'],
+                ['name' => 'Compliance and Factory Health Check', 'image' => 'images/about/sustainability.jpg'],
+            ],
+        ],
+        [
+            'slug' => 'surplus-stocklot-exporter',
+            'label' => 'B. Surplus/Stocklot Exporter',
+            'items' => [
+                ['name' => 'Original Products', 'image' => 'images/products/knitwear.jpg'],
+                ['name' => 'Best Quality', 'image' => 'images/products/functional-outerwear.jpg'],
+                ['name' => 'Best Price', 'image' => 'images/products/denim.jpg'],
+            ],
+        ],
     ],
 
     'process' => [

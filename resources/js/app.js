@@ -150,6 +150,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const header = document.querySelector('[data-header]');
     const progressBar = document.querySelector('#scroll-progress');
     const backToTop = document.querySelector('#back-to-top');
+    const socialRail = document.querySelector('#social-rail');
 
     const handleScroll = () => {
         const scrollTop = window.scrollY;
@@ -165,6 +166,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (backToTop) {
             backToTop.classList.toggle('is-visible', scrollTop > 620);
+        }
+
+        if (socialRail) {
+            socialRail.classList.toggle('is-visible', scrollTop > 300);
         }
     };
 
@@ -207,17 +212,71 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     document.querySelectorAll('[data-submit-form]').forEach((form) => {
-        form.addEventListener('submit', () => {
-            const button = form.querySelector('[type="submit"]');
-            const label = button?.querySelector('[data-submit-label]');
+        const button = form.querySelector('[type="submit"]');
+        const label = button?.querySelector('[data-submit-label]');
+        const spinner = button?.querySelector('[data-submit-spinner]');
+        const feedback = form.parentElement?.querySelector('[data-ajax-feedback]');
 
+        const setLoading = (loading) => {
             if (button) {
-                button.disabled = true;
-                button.classList.add('cursor-wait', 'opacity-70');
+                button.disabled = loading;
+                button.classList.toggle('cursor-wait', loading);
+                button.classList.toggle('opacity-70', loading);
             }
 
             if (label) {
-                label.textContent = 'Sending...';
+                label.textContent = loading ? 'Sending...' : 'Send message';
+            }
+
+            spinner?.classList.toggle('hidden', !loading);
+        };
+
+        const showFeedback = (type, message) => {
+            if (!feedback) {
+                return;
+            }
+
+            feedback.textContent = message;
+            feedback.className = `mt-6 rounded-2xl border p-4 text-sm ${
+                type === 'success'
+                    ? 'border-brand-600/20 bg-brand-50 text-brand-800'
+                    : 'border-red-200 bg-red-50 text-red-700'
+            }`;
+            feedback.setAttribute('role', type === 'success' ? 'status' : 'alert');
+            feedback.classList.remove('hidden');
+            feedback.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'center' });
+        };
+
+        form.addEventListener('submit', async (event) => {
+            event.preventDefault();
+
+            feedback?.classList.add('hidden');
+            setLoading(true);
+
+            try {
+                const response = await fetch(form.action, {
+                    method: 'POST',
+                    body: new FormData(form),
+                    headers: {
+                        Accept: 'application/json',
+                        'X-Requested-With': 'XMLHttpRequest',
+                    },
+                });
+                const data = await response.json().catch(() => ({}));
+
+                if (response.ok) {
+                    form.reset();
+                    showFeedback('success', data.message || 'Thank you for your message. Our team will get back to you shortly.');
+
+                    return;
+                }
+
+                const errors = Object.values(data.errors || {}).flat();
+                showFeedback('error', errors[0] || data.message || 'We could not send your message. Please try again.');
+            } catch {
+                showFeedback('error', 'We could not send your message. Please check your connection and try again.');
+            } finally {
+                setLoading(false);
             }
         });
     });
