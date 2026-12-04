@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Hibat Apparels Ltd. | Apparel Manufacturing & Export from Bangladesh')
-@section('meta_description', 'Hibat Apparels Ltd. manufactures functional outerwear, workwear, uniforms, jackets, denim, twill, knitwear, socks, backpacks and accessories for global brands from Dhaka and Gazipur, Bangladesh.')
+@section('meta_description', 'Hibat Apparels Ltd. manufactures functional outerwear, workwear, uniforms, jackets, denim, twill, knitwear, baby and kids wear, socks, backpacks and accessories for global brands from Dhaka and Gazipur, Bangladesh.')
 
 @section('content')
     @php
@@ -278,7 +278,7 @@
             <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
                 <x-section-heading
                     eyebrow="Product portfolio"
-                    title="Ten categories. One reliable partner."
+                    title="Twelve categories. One reliable partner."
                     description="Our broad product portfolio leaves hardly any wish unfulfilled. From functional clothing to workwear and lifestyle essentials, we develop, manufacture and deliver with one consistent quality standard."
                 />
 

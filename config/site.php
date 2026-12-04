@@ -5,7 +5,7 @@ return [
     'name' => 'Hibat Apparels Ltd.',
     'short_name' => 'HAL',
     'tagline' => 'Work together, Win together...',
-    'description' => 'Hibat Apparels Ltd. is a Bangladesh-based apparel manufacturer and exporter of functional outerwear, workwear, uniforms, denim, twill and knitwear for global brands.',
+    'description' => 'Hibat Apparels Ltd. is a Bangladesh-based apparel manufacturer and exporter of functional outerwear, workwear, uniforms, denim, twill, knitwear, baby wear and kids wear for global brands.',
     'email' => 'info@hibatapparels.com',
     'phone' => '+880 1816 880452',
     'whatsapp' => '8801816880452',
@@ -42,7 +42,7 @@ return [
     ],
 
     'stats' => [
-        ['value' => 10, 'suffix' => '', 'label' => 'Product categories'],
+        ['value' => 12, 'suffix' => '', 'label' => 'Product categories'],
         ['value' => 3, 'suffix' => '', 'label' => 'Global offices'],
         ['value' => 6, 'suffix' => '', 'label' => 'Certifications'],
         ['value' => 100, 'suffix' => '%', 'label' => 'Quality checked'],
@@ -138,6 +138,24 @@ return [
             'summary' => 'The finishing touches that complete a collection - caps, belts, gloves and more.',
             'children' => [],
             'highlights' => ['Headwear & caps', 'Belts & gloves', 'Private-label ready'],
+        ],
+        [
+            'slug' => 'baby',
+            'name' => 'Baby',
+            'icon' => 'knit',
+            'image' => 'images/products/baby.jfif',
+            'summary' => 'Comfortable baby clothing made with soft fabrics and thoughtful everyday details.',
+            'children' => [],
+            'highlights' => ['Soft fabrics', 'Comfortable fits', 'Careful finishing'],
+        ],
+        [
+            'slug' => 'kids-wear',
+            'name' => 'Kids Wear',
+            'icon' => 'jacket',
+            'image' => 'images/products/kids.webp',
+            'summary' => 'Versatile kids clothing designed for comfort, movement and everyday wear.',
+            'children' => [],
+            'highlights' => ['Comfortable fits', 'Durable fabrics', 'Everyday styles'],
         ],
     ],
 

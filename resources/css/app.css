@@ -399,28 +399,6 @@
     border-color: rgb(2 97 38 / 0.12);
 }
 
-/* Mega menu */
-.mega-menu {
-    opacity: 0;
-    visibility: hidden;
-    transform: translate(-50%, 10px);
-    transition:
-        opacity 0.25s ease,
-        transform 0.25s ease,
-        visibility 0s linear 0.25s;
-}
-
-.mega-menu-link:hover .mega-menu,
-.mega-menu-link:focus-within .mega-menu {
-    opacity: 1;
-    visibility: visible;
-    transform: translate(-50%, 0);
-    transition:
-        opacity 0.25s ease,
-        transform 0.25s ease,
-        visibility 0s;
-}
-
 /* Marquee */
 .marquee {
     mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);

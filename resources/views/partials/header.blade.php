@@ -2,7 +2,6 @@
     $navLink = 'rounded-full px-4 py-2 text-[0.82rem] font-medium tracking-wide transition-colors';
     $navActive = 'text-brand-700';
     $navIdle = 'text-ink/70 hover:text-brand-700';
-    $products = config('site.products');
 @endphp
 
 <div class="hidden bg-brand-950 text-brand-100 lg:block">
@@ -63,49 +62,9 @@
             <a href="{{ route('home') }}" class="{{ $navLink }} {{ request()->routeIs('home') ? $navActive : $navIdle }}">Home</a>
             <a href="{{ route('about') }}" class="{{ $navLink }} {{ request()->routeIs('about') ? $navActive : $navIdle }}">About</a>
 
-            <div class="mega-menu-link relative">
-                <a
-                    href="{{ route('products') }}"
-                    class="{{ $navLink }} inline-flex items-center gap-1 {{ request()->routeIs('products') ? $navActive : $navIdle }}"
-                    aria-haspopup="true"
-                >
-                    Products
-                    <x-icon name="chevron-down" class="h-3.5 w-3.5" />
-                </a>
+            <a href="{{ route('products') }}" class="{{ $navLink }} {{ request()->routeIs('products') ? $navActive : $navIdle }}">Products</a>
 
-                <div class="mega-menu absolute top-full left-1/2 z-50 w-165 max-w-[calc(100vw-3rem)] pt-4">
-                    <div class="rounded-3xl border border-brand-900/10 bg-white p-3 shadow-2xl">
-                        <div class="grid grid-cols-2 gap-1">
-                            @foreach ($products as $product)
-                                <a
-                                    href="{{ route('products') }}#{{ $product['slug'] }}"
-                                    class="group flex items-center gap-3 rounded-2xl p-2.5 transition hover:bg-brand-50"
-                                >
-                                    <span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-600 transition group-hover:bg-brand-600 group-hover:text-white">
-                                        <x-icon :name="$product['icon']" class="h-4 w-4" />
-                                    </span>
-                                    <span class="min-w-0">
-                                        <span class="block truncate text-[0.8rem] font-semibold text-brand-950">{{ $product['name'] }}</span>
-                                        <span class="block truncate text-[0.68rem] text-ink/50">
-                                            {{ ! empty($product['children']) ? implode(', ', $product['children']) : 'View range' }}
-                                        </span>
-                                    </span>
-                                </a>
-                            @endforeach
-                        </div>
-
-                        <div class="mt-3 flex items-center justify-between gap-3 rounded-2xl bg-brand-950 px-4 py-3">
-                            <div>
-                                <p class="text-xs font-semibold text-white">Need a custom programme?</p>
-                                <p class="text-[0.7rem] text-white/50">We develop products from scratch.</p>
-                            </div>
-                            <a href="{{ route('contact') }}" class="link-underline shrink-0 text-[0.72rem] font-semibold text-brand-200 hover:text-white">
-                                Talk to us
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <a href="{{ route('social.index') }}" class="{{ $navLink }} {{ request()->routeIs('social.*') ? $navActive : $navIdle }}">Social</a>
 
             <a href="{{ route('services') }}" class="{{ $navLink }} {{ request()->routeIs('services') ? $navActive : $navIdle }}">Our Services</a>
 
@@ -144,22 +103,9 @@
                 <a href="{{ route('home') }}" class="rounded-2xl px-4 py-3 text-sm font-medium {{ request()->routeIs('home') ? 'bg-brand-50 text-brand-700' : 'text-ink/80' }}">Home</a>
                 <a href="{{ route('about') }}" class="rounded-2xl px-4 py-3 text-sm font-medium {{ request()->routeIs('about') ? 'bg-brand-50 text-brand-700' : 'text-ink/80' }}">About</a>
 
-                <details class="group mt-1 rounded-2xl bg-brand-50/70">
-                    <summary class="flex cursor-pointer list-none items-center justify-between px-4 py-3 text-sm font-semibold text-ink [&::-webkit-details-marker]:hidden">
-                        <span>Products</span>
-                        <x-icon name="chevron-down" class="h-4 w-4 text-brand-600 transition group-open:rotate-180" />
-                    </summary>
-                    <div class="flex flex-wrap gap-2 px-4 pb-4">
-                        @foreach ($products as $product)
-                            <a
-                                href="{{ route('products') }}#{{ $product['slug'] }}"
-                                class="rounded-full border border-brand-600/15 bg-white px-3 py-1.5 text-xs font-medium text-brand-700 transition hover:border-brand-600 hover:bg-brand-600 hover:text-white"
-                            >
-                                {{ $product['name'] }}
-                            </a>
-                        @endforeach
-                    </div>
-                </details>
+                <a href="{{ route('products') }}" class="rounded-2xl px-4 py-3 text-sm font-medium {{ request()->routeIs('products') ? 'bg-brand-50 text-brand-700' : 'text-ink/80' }}">Products</a>
+
+                <a href="{{ route('social.index') }}" class="rounded-2xl px-4 py-3 text-sm font-medium {{ request()->routeIs('social.*') ? 'bg-brand-50 text-brand-700' : 'text-ink/80' }}">Social</a>
 
                 <a href="{{ route('services') }}" class="rounded-2xl px-4 py-3 text-sm font-medium {{ request()->routeIs('services') ? 'bg-brand-50 text-brand-700' : 'text-ink/80' }}">Our Services</a>
 

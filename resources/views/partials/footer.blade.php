@@ -52,6 +52,7 @@
                             us</a></li>
                     <li><a href="{{ route('products') }}" class="text-brand-100/60 transition hover:text-white">Our
                             products</a></li>
+                    <li><a href="{{ route('social.index') }}" class="text-brand-100/60 transition hover:text-white">Social</a></li>
                     <li><a href="{{ route('contact').'#locations' }}" class="text-brand-100/60 transition hover:text-white">Global
                             locations</a></li>
                     <li><a href="{{ route('contact') }}" class="text-brand-100/60 transition hover:text-white">Contact
