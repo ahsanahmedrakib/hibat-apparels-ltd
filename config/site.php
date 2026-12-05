@@ -195,6 +195,17 @@ return [
             'icon' => 'globe',
             'note' => 'Our North America touchpoint for sales, client service and shipment coordination across US time zones.',
         ],
+        [
+            'slug' => 'pakistan-office',
+            'label' => 'Pakistan Office',
+            'city' => 'Karachi',
+            'country' => 'Pakistan',
+            'address' => 'R-39, Sector 14-B, Shadman Town, North Nazimabad Town, Karachi, Pakistan',
+            'roles' => ['Sourcing', 'Business Development', 'Client Support'],
+            'map' => 'R-39, Sector 14-B, Shadman Town, North Nazimabad Town, Karachi, Pakistan',
+            'icon' => 'office',
+            'note' => 'Our Pakistan liaison office supporting sourcing, client coordination and regional partnerships.',
+        ],
     ],
 
     'certifications' => [

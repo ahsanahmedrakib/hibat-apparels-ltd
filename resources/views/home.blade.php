@@ -458,7 +458,7 @@
                 <x-section-heading
                     eyebrow="Global locations"
                     title="Close to production. Close to you."
-                    description="Three offices, one team. We coordinate design, manufacturing and delivery across Bangladesh and the United States."
+                    description="Four offices, one team. We coordinate design, manufacturing and delivery across Bangladesh, Pakistan and the United States."
                 />
 
                 <x-button :href="route('contact').'#locations'" variant="outline" size="md" class="reveal reveal-right shrink-0">
@@ -467,7 +467,7 @@
                 </x-button>
             </div>
 
-            <div class="mt-12 grid gap-4 sm:gap-5 md:grid-cols-3">
+            <div class="mt-12 grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
                 @foreach ($locations as $location)
                     <a
                         href="{{ route('contact') }}#{{ $location['slug'] }}"
