@@ -15,6 +15,8 @@ use RuntimeException;
 
 class SocialImageController extends Controller
 {
+    use ManagesContentImages;
+
     public function index(): View
     {
         $images = SocialImage::query()
@@ -23,19 +25,28 @@ class SocialImageController extends Controller
             ->paginate(20);
 
         return view('admin.social-images.index', [
-            'categories' => SocialCategory::cases(),
             'images' => $images,
+        ]);
+    }
+
+    public function create(): View
+    {
+        return view('admin.social-images.create', [
+            'categories' => SocialCategory::cases(),
+        ]);
+    }
+
+    public function edit(SocialImage $socialImage): View
+    {
+        return view('admin.social-images.edit', [
+            'image' => $socialImage,
         ]);
     }
 
     public function store(StoreSocialImageRequest $request): RedirectResponse
     {
         $category = SocialCategory::from($request->validated('category'));
-        $path = $request->file('image')->storePublicly($category->value, 'social');
-
-        if ($path === false) {
-            throw new RuntimeException('Unable to store the uploaded social image.');
-        }
+        $path = $this->storeUploadedImage($request->file('image'), $category->value, 'social');
 
         SocialImage::query()->create([
             'category' => $category,
@@ -50,11 +61,7 @@ class SocialImageController extends Controller
 
     public function update(ReplaceSocialImageRequest $request, SocialImage $socialImage): RedirectResponse
     {
-        $path = $request->file('image')->storePublicly($socialImage->category->value, 'social');
-
-        if ($path === false) {
-            throw new RuntimeException('Unable to store the replacement social image.');
-        }
+        $path = $this->storeUploadedImage($request->file('image'), $socialImage->category->value, 'social');
 
         $previousLocation = $this->storedImageLocation($socialImage);
 

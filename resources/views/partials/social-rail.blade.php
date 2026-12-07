@@ -1,7 +1,6 @@
 @php
     $socialUrls = collect(config('site.socials'))->pluck('url', 'name');
     $rail = [
-        ['name' => 'Facebook', 'icon' => 'facebook', 'url' => $socialUrls->get('Facebook', '#'), 'brand' => 'bg-[#1877F2] hover:bg-[#0f5fc4]'],
         ['name' => 'LinkedIn', 'icon' => 'linkedin', 'url' => $socialUrls->get('LinkedIn', '#'), 'brand' => 'bg-[#0A66C2] hover:bg-[#084d92]'],
         ['name' => 'WhatsApp', 'icon' => 'whatsapp', 'url' => 'https://wa.me/'.config('site.whatsapp'), 'tooltip' => 'WhatsApp '.config('site.phone'), 'brand' => 'bg-[#25D366] hover:bg-[#1da851]'],
     ];

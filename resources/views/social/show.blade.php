@@ -1,13 +1,13 @@
 @extends('layouts.app')
 
-@section('title', $category->label().' | Social | Hibat Apparels Ltd.')
+@section('title', $category->label().' | Social Activity | Hibat Apparels Ltd.')
 
 @section('content')
     <section class="section">
         <div class="shell">
             <div class="mb-8">
                 <a href="{{ route('social.index') }}" class="text-sm font-medium text-brand-600 transition hover:text-brand-800">
-                    Social
+                    Social Activity
                 </a>
                 <h1 class="mt-2 font-display text-3xl font-semibold tracking-tight text-brand-950 sm:text-4xl">
                     {{ $category->label() }}

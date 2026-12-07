@@ -38,6 +38,37 @@
                             Social gallery
                         </a>
                         <a
+                            href="{{ route('admin.hero-slides.index') }}"
+                            @class([
+                                'flex shrink-0 items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition',
+                                'bg-white/12 text-white' => request()->routeIs('admin.hero-slides.*'),
+                                'text-white/65 hover:bg-white/8 hover:text-white' => ! request()->routeIs('admin.hero-slides.*'),
+                            ])
+                            @if (request()->routeIs('admin.hero-slides.*')) aria-current="page" @endif
+                        >
+                            <svg aria-hidden="true" class="size-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+                                <rect x="3" y="5" width="18" height="14" rx="2.5"></rect>
+                                <path d="M3 15h18"></path>
+                                <circle cx="8" cy="9.5" r="1.3"></circle>
+                            </svg>
+                            Hero slides
+                        </a>
+                        <a
+                            href="{{ route('admin.products.index') }}"
+                            @class([
+                                'flex shrink-0 items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition',
+                                'bg-white/12 text-white' => request()->routeIs('admin.products.*'),
+                                'text-white/65 hover:bg-white/8 hover:text-white' => ! request()->routeIs('admin.products.*'),
+                            ])
+                            @if (request()->routeIs('admin.products.*')) aria-current="page" @endif
+                        >
+                            <svg aria-hidden="true" class="size-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+                                <path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"></path>
+                                <path d="m4 7.5 8 4.5 8-4.5M12 12v9"></path>
+                            </svg>
+                            Products
+                        </a>
+                        <a
                             href="{{ route('admin.contact-messages.index') }}"
                             @class([
                                 'flex shrink-0 items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition',

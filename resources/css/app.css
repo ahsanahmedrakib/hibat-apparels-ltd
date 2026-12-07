@@ -147,6 +147,15 @@
         text-wrap: pretty;
     }
 
+    button:not(:disabled),
+    [role='button']:not(:disabled) {
+        cursor: pointer;
+    }
+
+    button:disabled {
+        cursor: not-allowed;
+    }
+
     ::selection {
         @apply bg-brand-600 text-white;
     }
@@ -195,7 +204,7 @@
     }
 
     .eyebrow {
-        @apply inline-flex items-center gap-2.5 text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-brand-600;
+        @apply inline-flex items-center gap-2.5 text-[1rem] font-semibold uppercase tracking-[0.22em] text-brand-600;
     }
 
     .eyebrow::before {
@@ -517,6 +526,11 @@
 /* Timeline */
 .timeline-line {
     background: linear-gradient(180deg, var(--color-brand-200), var(--color-brand-400) 30%, var(--color-brand-600));
+}
+
+/* Certification slider */
+[data-cert-track] {
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Product card */

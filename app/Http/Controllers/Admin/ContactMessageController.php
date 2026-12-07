@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\ContactMessage;
 use Illuminate\Contracts\View\View;
+use Illuminate\Http\RedirectResponse;
 
 class ContactMessageController extends Controller
 {
@@ -18,5 +19,21 @@ class ContactMessageController extends Controller
         return view('admin.contact-messages.index', [
             'messages' => $messages,
         ]);
+    }
+
+    public function show(ContactMessage $contactMessage): View
+    {
+        return view('admin.contact-messages.show', [
+            'message' => $contactMessage,
+        ]);
+    }
+
+    public function destroy(ContactMessage $contactMessage): RedirectResponse
+    {
+        $contactMessage->delete();
+
+        return redirect()
+            ->route('admin.contact-messages.index')
+            ->with('success', 'Contact message deleted successfully.');
     }
 }

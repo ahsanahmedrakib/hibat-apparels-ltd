@@ -2,10 +2,15 @@
 
 namespace Tests\Feature;
 
+use App\Models\HeroSlide;
+use App\Models\Product;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class PageTest extends TestCase
 {
+    use RefreshDatabase;
+
     public function test_home_page_is_displayed(): void
     {
         $response = $this->get(route('home'));
@@ -17,6 +22,45 @@ class PageTest extends TestCase
         $response->assertSee('aria-label="Chat on WhatsApp"', false);
         $response->assertSee('https://wa.me/8801816880452', false);
         $response->assertSee('+880 1816 880452');
+        $response->assertSee('images/certificates/rsc.png', false);
+        $response->assertSee('images/certificates/oeko.png', false);
+        $response->assertSee('data-cert-slider', false);
+        $response->assertSee('data-cert-track', false);
+    }
+
+    public function test_home_page_renders_database_managed_hero_slides_and_products(): void
+    {
+        HeroSlide::factory()->create([
+            'eyebrow' => 'Managed eyebrow',
+            'title' => "First line\nSecond line",
+        ]);
+        Product::factory()->create([
+            'name' => 'Managed Product',
+            'slug' => 'managed-product',
+        ]);
+
+        $response = $this->get(route('home'));
+
+        $response->assertOk();
+        $response->assertSee('Managed eyebrow');
+        $response->assertSee('First line');
+        $response->assertSee('Second line');
+        $response->assertSee('Managed Product');
+    }
+
+    public function test_inactive_hero_slides_and_products_are_hidden(): void
+    {
+        HeroSlide::factory()->create(['eyebrow' => 'Visible slide']);
+        HeroSlide::factory()->inactive()->create(['eyebrow' => 'Hidden slide']);
+        Product::factory()->create(['name' => 'Visible Product']);
+        Product::factory()->inactive()->create(['name' => 'Hidden Product']);
+
+        $response = $this->get(route('home'));
+
+        $response->assertSee('Visible slide');
+        $response->assertDontSee('Hidden slide');
+        $response->assertSee('Visible Product');
+        $response->assertDontSee('Hidden Product');
     }
 
     public function test_about_page_is_displayed(): void
@@ -37,6 +81,38 @@ class PageTest extends TestCase
 
         foreach (config('site.products') as $product) {
             $response->assertSee($product['name']);
+        }
+    }
+
+    public function test_service_group_pages_are_displayed(): void
+    {
+        foreach (config('site.service_groups') as $group) {
+            $response = $this->get(route('services.'.$group['slug']));
+
+            $response->assertOk();
+            $response->assertSee($group['label']);
+            $response->assertSee($group['items'][0]['name']);
+        }
+    }
+
+    public function test_legacy_services_route_returns_404(): void
+    {
+        $this->get('/services')->assertNotFound();
+    }
+
+    public function test_client_page_lists_clients_and_destination_countries(): void
+    {
+        $response = $this->get(route('clients'));
+
+        $response->assertOk();
+
+        foreach (config('site.clients') as $client) {
+            $response->assertSee($client);
+        }
+
+        foreach (config('site.destinations') as $destination) {
+            $response->assertSee($destination['name']);
+            $response->assertSee($destination['image'], false);
         }
     }
 

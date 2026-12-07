@@ -22,7 +22,7 @@
         HAL
     </span>
 
-    <div class="shell relative pt-28 pb-14 sm:pt-32 sm:pb-16 lg:pt-36 lg:pb-20">
+    <div class="shell relative pt-8 pb-8 sm:pt-10 sm:pb-10 lg:pt-10 lg:pb-10">
         <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-[0.7rem] font-medium tracking-[0.16em] uppercase">
             <a href="{{ route('home') }}" class="text-white/55 transition hover:text-white">Home</a>
             <x-icon name="chevron-right" class="h-3 w-3 text-white/30" />
@@ -30,15 +30,15 @@
         </nav>
 
         @if ($eyebrow)
-            <span class="eyebrow eyebrow-light mt-7 flex">{{ $eyebrow }}</span>
+            <span class="eyebrow eyebrow-light mt-5 flex">{{ $eyebrow }}</span>
         @endif
 
-        <h1 class="mt-5 max-w-4xl font-display text-4xl leading-[1.05] font-semibold tracking-tight text-white sm:text-5xl lg:text-6xl">
+        <h1 class="mt-4 max-w-4xl font-display text-4xl leading-[1.05] font-semibold tracking-tight text-white sm:text-5xl lg:text-6xl">
             {{ $title }}
         </h1>
 
         @if ($subtitle)
-            <p class="mt-6 max-w-2xl text-base leading-relaxed text-white/65 sm:text-lg">
+            <p class="mt-5 max-w-2xl text-base leading-relaxed text-white/65 sm:text-lg">
                 {{ $subtitle }}
             </p>
         @endif

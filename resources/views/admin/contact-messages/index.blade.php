@@ -15,26 +15,33 @@
             </p>
         </div>
 
+        @if (session('success'))
+            <p role="status" class="rounded-xl border border-brand-600/20 bg-brand-50 px-4 py-3 text-sm text-brand-800">
+                {{ session('success') }}
+            </p>
+        @endif
+
         <section class="overflow-hidden rounded-2xl border border-brand-900/10 bg-white shadow-card">
             @if ($messages->isNotEmpty())
                 <div class="overflow-x-auto">
-                    <table class="min-w-[850px] w-full divide-y divide-brand-900/10 text-left">
+                    <table class="min-w-[980px] w-full divide-y divide-brand-900/10 text-left">
                         <thead class="bg-brand-50/70">
                             <tr>
                                 <th scope="col" class="px-5 py-4 text-xs font-semibold uppercase tracking-wide text-ink/55">Received</th>
                                 <th scope="col" class="px-5 py-4 text-xs font-semibold uppercase tracking-wide text-ink/55">From</th>
                                 <th scope="col" class="px-5 py-4 text-xs font-semibold uppercase tracking-wide text-ink/55">Subject</th>
                                 <th scope="col" class="px-5 py-4 text-xs font-semibold uppercase tracking-wide text-ink/55">Message</th>
+                                <th scope="col" class="px-5 py-4 text-right text-xs font-semibold uppercase tracking-wide text-ink/55">Actions</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-brand-900/10">
                             @foreach ($messages as $message)
                                 <tr class="align-top">
                                     <td class="whitespace-nowrap px-5 py-5">
-                                        <time class="text-sm font-medium text-brand-950" datetime="{{ $message->created_at->toAtomString() }}">
-                                            {{ $message->created_at->format('M j, Y') }}
+                                        <time class="text-sm font-medium text-brand-950" datetime="{{ $message->created_at_local->toAtomString() }}">
+                                            {{ $message->created_at_local->format('M j, Y') }}
                                         </time>
-                                        <p class="mt-1 text-xs text-ink/45">{{ $message->created_at->format('g:i A') }}</p>
+                                        <p class="mt-1 text-xs text-ink/45">{{ $message->created_at_local->format('g:i A') }}</p>
                                     </td>
                                     <td class="px-5 py-5">
                                         <p class="whitespace-nowrap text-sm font-semibold text-brand-950">{{ $message->name }}</p>
@@ -48,6 +55,20 @@
                                     <td class="px-5 py-5 text-sm font-medium text-brand-950">{{ $message->subject }}</td>
                                     <td class="max-w-xl px-5 py-5 text-sm leading-relaxed text-ink/70">
                                         <p class="whitespace-pre-line break-words">{{ $message->message }}</p>
+                                    </td>
+                                    <td class="whitespace-nowrap px-5 py-5">
+                                        <div class="flex items-center justify-end gap-2">
+                                            <a href="{{ route('admin.contact-messages.show', $message) }}" class="rounded-lg px-3 py-2 text-sm font-medium text-brand-700 transition hover:bg-brand-50">
+                                                View
+                                            </a>
+                                            <form method="POST" action="{{ route('admin.contact-messages.destroy', $message) }}" onsubmit="return confirm('Delete this message permanently?')">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button type="submit" class="rounded-lg px-3 py-2 text-sm font-medium text-red-700 transition hover:bg-red-50">
+                                                    Delete
+                                                </button>
+                                            </form>
+                                        </div>
                                     </td>
                                 </tr>
                             @endforeach

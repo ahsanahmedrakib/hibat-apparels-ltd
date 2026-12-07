@@ -5,8 +5,8 @@
 
 @section('content')
     @php
-        $slides = config('site.hero_slides');
-        $products = config('site.products');
+        $slides = \App\Models\HeroSlide::forDisplay();
+        $products = \App\Models\Product::forDisplay();
         $process = config('site.process');
         $whyUs = config('site.why_us');
         $features = array_slice($whyUs, 0, 4);
@@ -23,7 +23,7 @@
                 @if (! $loop->first) inert @endif
             >
                 <img
-                    src="{{ asset($slide['image']) }}"
+                    src="{{ asset($slide->image) }}"
                     alt=""
                     aria-hidden="true"
                     draggable="false"
@@ -35,11 +35,11 @@
                 <div class="shell relative flex min-h-[78svh] items-center justify-center py-24 text-center sm:min-h-[88vh] sm:py-28">
                     <div class="mx-auto max-w-5xl px-10 sm:px-14">
                         <p class="hero-anim hero-eyebrow text-xs font-semibold tracking-[0.35em] text-white/90 uppercase sm:text-sm" style="--d: 100ms">
-                            {{ $slide['eyebrow'] }}
+                            {{ $slide->eyebrow }}
                         </p>
                         <h1 class="hero-anim hero-title mt-4 font-display text-5xl leading-[0.95] font-extrabold tracking-tight text-white uppercase sm:text-7xl lg:text-[8.5rem]" style="--d: 320ms">
-                            @foreach ($slide['title_lines'] as $line)
-                                <span class="{{ $line['class'] }}">{{ $line['text'] }}</span>
+                            @foreach ($slide->titleLines() as $line)
+                                <span class="block">{{ $line }}</span>
                             @endforeach
                         </h1>
                         <div class="hero-anim mt-10 sm:mt-12" style="--d: 560ms">
@@ -85,44 +85,6 @@
                     ></button>
                 @endforeach
             </div>
-        </div>
-    </section>
-
-    <section class="border-b border-brand-900/5 bg-white">
-        <div class="shell">
-            <div class="grid divide-y divide-black/5 sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x lg:divide-black/5">
-                @foreach ($features as $feature)
-                    <div class="reveal reveal-up flex items-start gap-4 px-1 py-7 sm:px-6" style="--reveal-delay: {{ $loop->index * 80 }}ms">
-                        <span class="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-brand-50 text-brand-600">
-                            <x-icon :name="$feature['icon']" class="h-5 w-5" />
-                        </span>
-                        <div>
-                            <h2 class="font-display text-sm font-semibold text-brand-950">{{ $feature['title'] }}</h2>
-                            <p class="mt-1.5 text-xs leading-relaxed text-ink/55">{{ $feature['description'] }}</p>
-                        </div>
-                    </div>
-                @endforeach
-            </div>
-        </div>
-    </section>
-
-    <section class="relative overflow-hidden bg-brand-950">
-        <div class="absolute inset-0 pattern-grid opacity-25"></div>
-        <div class="absolute -top-32 left-1/4 h-72 w-72 rounded-full bg-brand-500/20 blur-3xl"></div>
-
-        <div class="shell relative grid grid-cols-2 gap-y-10 py-14 sm:py-16 lg:grid-cols-4 lg:py-20">
-            @foreach (config('site.stats') as $stat)
-                <div class="reveal reveal-up border-brand-100/10 px-2 text-center lg:border-l lg:first:border-l-0" style="--reveal-delay: {{ $loop->index * 90 }}ms">
-                    <p
-                        class="counter font-display text-4xl font-bold text-white sm:text-5xl"
-                        data-counter="{{ $stat['value'] }}"
-                        data-suffix="{{ $stat['suffix'] }}"
-                    >{{ $stat['value'] }}{{ $stat['suffix'] }}</p>
-                    <p class="mt-2 text-[0.62rem] font-semibold tracking-[0.2em] text-brand-200/60 uppercase sm:text-[0.7rem]">
-                        {{ $stat['label'] }}
-                    </p>
-                </div>
-            @endforeach
         </div>
     </section>
 
@@ -430,19 +392,27 @@
                         Standards we work with
                     </h2>
                 </div>
-                <p class="max-w-sm text-sm leading-relaxed text-white/50">
-                    Our partner facilities are audited and aligned with globally recognised textile standards.
-                </p>
+                <div class="flex flex-wrap items-center gap-4 sm:justify-end">
+                    <p class="max-w-sm text-sm leading-relaxed text-white/50">
+                        Our partner facilities are audited and aligned with globally recognised textile standards.
+                    </p>
+                </div>
             </div>
 
-            <div class="marquee mt-8">
-                <div class="marquee-track">
-                    @foreach (array_merge($certifications, $certifications) as $certification)
-                        <div class="mx-2 flex items-center gap-2.5 rounded-full border border-white/10 bg-white/5 px-5 py-2.5">
-                            <x-icon name="shield" class="h-4 w-4 text-brand-300" />
-                            <span class="text-sm font-semibold tracking-[0.14em] whitespace-nowrap text-white/65 uppercase sm:text-base">
-                                {{ $certification['name'] }}
-                            </span>
+            <div class="mt-8 touch-pan-y overflow-hidden select-none" data-cert-slider>
+                <div class="-mx-1.5 flex" data-cert-track>
+                    @foreach ($certifications as $certification)
+                        <div class="w-1/2 shrink-0 px-1.5 sm:w-1/3 lg:w-1/4" data-cert-slide>
+                            <div class="flex h-28 items-center justify-center rounded-2xl border border-white/10 bg-white p-3 shadow-soft sm:h-32">
+                                <img
+                                    src="{{ asset($certification['image']) }}"
+                                    alt="{{ $certification['name'] }} certification"
+                                    loading="lazy"
+                                    decoding="async"
+                                    draggable="false"
+                                    class="h-full w-full object-contain"
+                                >
+                            </div>
                         </div>
                     @endforeach
                 </div>

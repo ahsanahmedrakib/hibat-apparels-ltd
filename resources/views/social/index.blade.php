@@ -1,13 +1,13 @@
 @extends('layouts.app')
 
-@section('title', 'Social | Hibat Apparels Ltd.')
+@section('title', 'Social Activity | Hibat Apparels Ltd.')
 @section('meta_description', 'Explore office activities, buyer visits and tours at Hibat Apparels.')
 
 @section('content')
     <x-page-hero
-        title="Social."
+        title="Social Activity."
         eyebrow="Life at Hibat"
-        current="Social"
+        current="Social Activity"
         subtitle="Moments from our workplace, visits and travels."
         image="images/about/team.jpg"
     />

@@ -293,6 +293,167 @@ document.addEventListener('DOMContentLoaded', () => {
         startAutoplay();
     }
 
+    const certSlider = document.querySelector('[data-cert-slider]');
+
+    if (certSlider) {
+        const track = certSlider.querySelector('[data-cert-track]');
+        const originalSlides = Array.from(certSlider.querySelectorAll('[data-cert-slide]'));
+        const previousButton = certSlider.querySelector('[data-cert-prev]');
+        const nextButton = certSlider.querySelector('[data-cert-next]');
+        const originalCount = originalSlides.length;
+        let currentSlide = originalCount;
+        let autoplay;
+        let pointerStartX = null;
+        let pointerId = null;
+
+        // Clone the slides on both sides so the slider can loop seamlessly.
+        if (originalCount > 1) {
+            const before = document.createDocumentFragment();
+            const after = document.createDocumentFragment();
+
+            originalSlides.forEach((slide) => {
+                const beforeClone = slide.cloneNode(true);
+                const afterClone = slide.cloneNode(true);
+                beforeClone.setAttribute('aria-hidden', 'true');
+                afterClone.setAttribute('aria-hidden', 'true');
+                before.appendChild(beforeClone);
+                after.appendChild(afterClone);
+            });
+
+            track.prepend(before);
+            track.append(after);
+        }
+
+        const slides = Array.from(track.querySelectorAll('[data-cert-slide]'));
+
+        const slideWidth = () => slides[0]?.getBoundingClientRect().width ?? 0;
+
+        const setPosition = (index, animate = true) => {
+            if (!animate) {
+                track.style.transition = 'none';
+            }
+
+            track.style.transform = `translate3d(-${index * slideWidth()}px, 0, 0)`;
+
+            if (!animate) {
+                void track.offsetWidth;
+                track.style.transition = '';
+            }
+        };
+
+        const moveBy = (step) => {
+            let target = currentSlide + step;
+
+            // Wrap around inside the cloned copies so the movement never runs out of slides.
+            if (originalCount > 1) {
+                if (target >= originalCount * 2) {
+                    currentSlide -= originalCount;
+                    setPosition(currentSlide, false);
+                    target -= originalCount;
+                } else if (target < originalCount) {
+                    currentSlide += originalCount;
+                    setPosition(currentSlide, false);
+                    target += originalCount;
+                }
+            }
+
+            currentSlide = target;
+            setPosition(target);
+        };
+
+        const stopAutoplay = () => window.clearInterval(autoplay);
+
+        const startAutoplay = () => {
+            stopAutoplay();
+
+            if (prefersReducedMotion) {
+                return;
+            }
+
+            autoplay = window.setInterval(() => moveBy(1), 4000);
+        };
+
+        previousButton?.addEventListener('click', () => {
+            moveBy(-1);
+            startAutoplay();
+        });
+
+        nextButton?.addEventListener('click', () => {
+            moveBy(1);
+            startAutoplay();
+        });
+
+        certSlider.addEventListener('pointerdown', (event) => {
+            if (event.target.closest('button, a')) {
+                return;
+            }
+
+            pointerStartX = event.clientX;
+            pointerId = event.pointerId;
+            certSlider.setPointerCapture?.(event.pointerId);
+            track.style.transition = 'none';
+            stopAutoplay();
+        });
+
+        certSlider.addEventListener('pointermove', (event) => {
+            if (pointerStartX === null || pointerId !== event.pointerId) {
+                return;
+            }
+
+            const offset = event.clientX - pointerStartX;
+            track.style.transform = `translate3d(-${currentSlide * slideWidth() - offset}px, 0, 0)`;
+        });
+
+        certSlider.addEventListener('pointerup', (event) => {
+            if (pointerStartX === null || pointerId !== event.pointerId) {
+                return;
+            }
+
+            const offset = event.clientX - pointerStartX;
+            pointerStartX = null;
+            pointerId = null;
+            track.style.transition = '';
+
+            if (Math.abs(offset) > Math.max(50, slideWidth() * 0.15)) {
+                moveBy(offset < 0 ? 1 : -1);
+            } else {
+                setPosition(currentSlide);
+            }
+
+            startAutoplay();
+        });
+
+        certSlider.addEventListener('pointercancel', () => {
+            pointerStartX = null;
+            pointerId = null;
+            track.style.transition = '';
+            setPosition(currentSlide);
+            startAutoplay();
+        });
+
+        certSlider.addEventListener('mouseenter', stopAutoplay);
+        certSlider.addEventListener('mouseleave', startAutoplay);
+        certSlider.addEventListener('focusin', stopAutoplay);
+        certSlider.addEventListener('focusout', () => {
+            if (!certSlider.contains(document.activeElement)) {
+                startAutoplay();
+            }
+        });
+
+        window.addEventListener('resize', () => setPosition(currentSlide, false));
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                stopAutoplay();
+            } else {
+                startAutoplay();
+            }
+        });
+
+        setPosition(currentSlide, false);
+        startAutoplay();
+    }
+
     const header = document.querySelector('[data-header]');
     const progressBar = document.querySelector('#scroll-progress');
     const backToTop = document.querySelector('#back-to-top');

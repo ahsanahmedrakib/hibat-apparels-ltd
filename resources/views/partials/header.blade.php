@@ -64,9 +64,35 @@
 
             <a href="{{ route('products') }}" class="{{ $navLink }} {{ request()->routeIs('products') ? $navActive : $navIdle }}">Products</a>
 
-            <a href="{{ route('social.index') }}" class="{{ $navLink }} {{ request()->routeIs('social.*') ? $navActive : $navIdle }}">Social</a>
+            <a href="{{ route('clients') }}" class="{{ $navLink }} {{ request()->routeIs('clients') ? $navActive : $navIdle }}">Client</a>
 
-            <a href="{{ route('services') }}" class="{{ $navLink }} {{ request()->routeIs('services') ? $navActive : $navIdle }}">Our Services</a>
+            <a href="{{ route('social.index') }}" class="{{ $navLink }} {{ request()->routeIs('social.*') ? $navActive : $navIdle }}">Social Activity</a>
+
+            <div class="group relative">
+                <span class="{{ $navLink }} {{ request()->routeIs('services.*') ? $navActive : $navIdle }} inline-flex cursor-pointer items-center gap-1.5">
+                    Our Services
+                    <x-icon name="chevron-down" class="h-3.5 w-3.5 transition duration-200 group-hover:rotate-180 group-focus-within:rotate-180" />
+                </span>
+
+                <div class="pointer-events-none absolute top-full left-0 z-50 pt-3 opacity-0 transition duration-200 group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100">
+                    <div class="w-64 rounded-2xl border border-brand-900/10 bg-white p-2 shadow-card">
+                        <a
+                            href="{{ route('services.fresh-order') }}"
+                            class="flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium text-ink/70 transition hover:bg-brand-50 hover:text-brand-700"
+                        >
+                            Fresh Order
+                            <x-icon name="chevron-right" class="h-3.5 w-3.5 text-ink/30" />
+                        </a>
+                        <a
+                            href="{{ route('services.surplus-stocklot-exporter') }}"
+                            class="flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium text-ink/70 transition hover:bg-brand-50 hover:text-brand-700"
+                        >
+                            Surplus/Stocklot Exporter
+                            <x-icon name="chevron-right" class="h-3.5 w-3.5 text-ink/30" />
+                        </a>
+                    </div>
+                </div>
+            </div>
 
             <a href="{{ route('contact') }}" class="{{ $navLink }} {{ request()->routeIs('contact') ? $navActive : $navIdle }}">Contact</a>
         </nav>
@@ -105,9 +131,17 @@
 
                 <a href="{{ route('products') }}" class="rounded-2xl px-4 py-3 text-sm font-medium {{ request()->routeIs('products') ? 'bg-brand-50 text-brand-700' : 'text-ink/80' }}">Products</a>
 
-                <a href="{{ route('social.index') }}" class="rounded-2xl px-4 py-3 text-sm font-medium {{ request()->routeIs('social.*') ? 'bg-brand-50 text-brand-700' : 'text-ink/80' }}">Social</a>
+                <a href="{{ route('clients') }}" class="rounded-2xl px-4 py-3 text-sm font-medium {{ request()->routeIs('clients') ? 'bg-brand-50 text-brand-700' : 'text-ink/80' }}">Client</a>
 
-                <a href="{{ route('services') }}" class="rounded-2xl px-4 py-3 text-sm font-medium {{ request()->routeIs('services') ? 'bg-brand-50 text-brand-700' : 'text-ink/80' }}">Our Services</a>
+                <a href="{{ route('social.index') }}" class="rounded-2xl px-4 py-3 text-sm font-medium {{ request()->routeIs('social.*') ? 'bg-brand-50 text-brand-700' : 'text-ink/80' }}">Social Activity</a>
+
+                <div>
+                    <span class="block rounded-2xl px-4 py-3 text-sm font-medium {{ request()->routeIs('services.*') ? 'bg-brand-50 text-brand-700' : 'text-ink/80' }}">Our Services</span>
+                    <div class="mt-1 ml-4 flex flex-col gap-0.5 border-l border-brand-900/10 pl-3">
+                        <a href="{{ route('services.fresh-order') }}" class="rounded-xl px-3 py-2 text-sm transition hover:bg-brand-50 hover:text-brand-700 {{ request()->routeIs('services.fresh-order') ? 'bg-brand-50 text-brand-700' : 'text-ink/60' }}">Fresh Order</a>
+                        <a href="{{ route('services.surplus-stocklot-exporter') }}" class="rounded-xl px-3 py-2 text-sm transition hover:bg-brand-50 hover:text-brand-700 {{ request()->routeIs('services.surplus-stocklot-exporter') ? 'bg-brand-50 text-brand-700' : 'text-ink/60' }}">Surplus/Stocklot Exporter</a>
+                    </div>
+                </div>
 
                 <a href="{{ route('contact') }}" class="rounded-2xl px-4 py-3 text-sm font-medium {{ request()->routeIs('contact') ? 'bg-brand-50 text-brand-700' : 'text-ink/80' }}">Contact</a>
             </div>

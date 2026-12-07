@@ -10,6 +10,7 @@ return [
     'phone' => '+880 1816 880452',
     'whatsapp' => '8801816880452',
     'hours' => 'Saturday - Thursday: 10AM - 7PM (UTC +06:00)',
+    'timezone' => 'Asia/Dhaka',
 
     'socials' => [
         ['name' => 'Facebook', 'icon' => 'facebook', 'url' => '#'],
@@ -38,6 +39,27 @@ return [
                 ['text' => 'Jackets', 'class' => 'block'],
             ],
             'image' => 'images/about/hero-3.jpg',
+        ],
+        [
+            'eyebrow' => 'Thoughtful production for',
+            'title_lines' => [
+                ['text' => 'Kids', 'class' => 'block'],
+            ],
+            'image' => 'images/about/hero-4.png',
+        ],
+        [
+            'eyebrow' => 'Consistent washes for',
+            'title_lines' => [
+                ['text' => 'Denim', 'class' => 'block'],
+            ],
+            'image' => 'images/about/hero-5.png',
+        ],
+        [
+            'eyebrow' => 'Functional gear for',
+            'title_lines' => [
+                ['text' => 'Backpack', 'class' => 'block'],
+            ],
+            'image' => 'images/about/hero-6.png',
         ],
     ],
 
@@ -209,13 +231,28 @@ return [
     ],
 
     'certifications' => [
-        ['name' => 'RSC', 'short' => 'RSC'],
-        ['name' => 'OEKO-TEX Standard 100', 'short' => 'OEKO-TEX'],
-        ['name' => 'amfori BSCI', 'short' => 'BSCI'],
-        ['name' => 'GOTS', 'short' => 'GOTS'],
-        ['name' => 'SEDEX', 'short' => 'SEDEX'],
-        ['name' => 'ISO 9001:2015', 'short' => 'ISO'],
-        ['name' => 'BGBA', 'short' => 'BGBA'],
+        ['name' => 'RSC', 'short' => 'RSC', 'image' => 'images/certificates/rsc.png'],
+        ['name' => 'OEKO-TEX Standard 100', 'short' => 'OEKO-TEX', 'image' => 'images/certificates/oeko.png'],
+        ['name' => 'amfori BSCI', 'short' => 'BSCI', 'image' => 'images/certificates/amfori.png'],
+        ['name' => 'GOTS', 'short' => 'GOTS', 'image' => 'images/certificates/gots.png'],
+        ['name' => 'SEDEX', 'short' => 'SEDEX', 'image' => 'images/certificates/sedex.png'],
+        ['name' => 'ISO 9001:2015', 'short' => 'ISO', 'image' => 'images/certificates/iso.png'],
+        ['name' => 'BGBA', 'short' => 'BGBA', 'image' => 'images/certificates/bgba.png'],
+    ],
+
+    'clients' => [
+        'Konges Slojd',
+        'Texmania',
+        'Al Fan Emirates',
+        'Montefuego',
+        "Rattan's Freezone",
+    ],
+
+    'destinations' => [
+        ['name' => 'Denmark', 'image' => 'images/destinations/denmark.jfif'],
+        ['name' => 'Spain', 'image' => 'images/destinations/spain.jpg'],
+        ['name' => 'Middle East', 'image' => 'images/destinations/middle-east.jpg'],
+        ['name' => 'Latin America', 'image' => 'images/destinations/latin-america.jfif'],
     ],
 
     'services' => [
@@ -233,7 +270,8 @@ return [
     'service_groups' => [
         [
             'slug' => 'fresh-order',
-            'label' => 'A. FreshOrder',
+            'label' => 'Fresh Order',
+            'description' => 'Design development, sourcing, sampling, production, quality control and shipping - managed end to end.',
             'items' => [
                 ['name' => 'Design Development', 'image' => 'images/about/quality.jpg'],
                 ['name' => 'Research and Development', 'image' => 'images/about/company.jpg'],
@@ -249,7 +287,8 @@ return [
         ],
         [
             'slug' => 'surplus-stocklot-exporter',
-            'label' => 'B. Surplus/Stocklot Exporter',
+            'label' => 'Surplus/Stocklot Exporter',
+            'description' => 'Original products, best quality and best price from surplus and stocklot lines.',
             'items' => [
                 ['name' => 'Original Products', 'image' => 'images/products/knitwear.jpg'],
                 ['name' => 'Best Quality', 'image' => 'images/products/functional-outerwear.jpg'],

@@ -1,7 +1,7 @@
 @props(['href' => null, 'variant' => 'primary', 'size' => 'md', 'type' => 'button'])
 
 @php
-    $base = 'group inline-flex items-center justify-center gap-2 rounded-full font-semibold transition duration-300 disabled:cursor-not-allowed';
+    $base = 'group inline-flex cursor-pointer items-center justify-center gap-2 rounded-full font-semibold transition duration-300 disabled:cursor-not-allowed';
 
     $sizes = [
         'sm' => 'px-4 py-2 text-xs',

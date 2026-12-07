@@ -1,21 +1,20 @@
 @extends('layouts.app')
 
 @section('title', 'About Us | Hibat Apparels Ltd.')
-@section('meta_description', 'Learn about Hibat Apparels Ltd., an owner-managed apparel manufacturer in Bangladesh with an owned factory, certified partners and end-to-end service.')
+@section('meta_description', 'Learn about Hibat Apparels Ltd., an international apparel sourcing partner in Dhaka, Bangladesh, supplying importers, private labels and retail brands across Europe, the UK, the Middle East and the Americas.')
 
 @section('content')
     @php
-        $products = config('site.products');
         $services = config('site.services');
         $process = config('site.process');
         $certifications = config('site.certifications');
     @endphp
 
     <x-page-hero
-        title="An owner-managed company with tradition."
+        title="An international apparel sourcing partner."
         eyebrow="About Hibat"
         current="About us"
-        subtitle="A Bangladesh-based apparel manufacturer and exporter, built on flexibility, compliance and long-term partnerships."
+        subtitle="Established in 2024 in Dhaka, Bangladesh - supplying importers, private labels and retail brands across Europe, the UK, the Middle East and the Americas."
         image="images/about/factory.jpg"
     />
 
@@ -51,13 +50,24 @@
             <div class="reveal reveal-right">
                 <x-section-heading
                     eyebrow="Our story"
-                    title="Tradition, flexibility and a hands-on approach."
-                    description="From a small production facility, our family business has grown into an innovative and export-ready apparel company. Our strength lies in developing tailor-made solutions for the needs of each customer - combining an owned factory with a trusted network of production partners, and decades of combined experience in manufacturing and logistics."
+                    title="Dependable production without the middleman noise."
+                    description="Established in 2024 in Dhaka, Bangladesh, Hibat Apparels Ltd. is an international apparel sourcing partner built for brands that want dependable production without middleman noise. Through a vetted network of partner factories, we stay close to the floor so growing programs hold their quality from first sample to final carton."
                 />
 
-                <p class="mt-5 max-w-xl text-sm leading-relaxed text-ink/60">
-                    We see ourselves as an efficient, innovative and reliable partner at our customers' side. Every programme is treated as a long-term relationship: honest communication, consistent quality and a willingness to adapt quickly.
-                </p>
+                <div class="mt-5 max-w-xl space-y-4 text-sm leading-relaxed text-ink/60">
+                    <p>
+                        We source across knits, woven and sweaters - including T-shirts, polo shirts, sweatshirts, pullovers, blouses, skirts, trousers, denim, shorts, jackets, casualwear and workwear for men, women and kids. Trims, fabrics and packaging are locked early so bulk does not stall over missing details.
+                    </p>
+                    <p>
+                        Hibat Apparels Ltd. supplies importers, private labels and retail brands across Europe, the UK, the Middle East and the Americas. Every program is built around realistic costing, steady quality and lead times that hold up when shipping slots tighten.
+                    </p>
+                    <p>
+                        Our vendor base spans knit and woven setups matched to the garment rather than pushed into whatever line happens to be open. We hold to clear standards on business conduct, workplace ethics and material traceability, using structured critical-path tracking and inline checks instead of last-minute fixes.
+                    </p>
+                    <p>
+                        Factory selection comes down to capability, compliance and honest math. We tell buyers early when a target price or ex-factory date puts quality at risk - because clean shipments build repeat business faster than easy promises.
+                    </p>
+                </div>
 
                 <blockquote class="mt-8 border-l-2 border-brand-500 pl-5">
                     <p class="font-display text-lg font-medium text-brand-950 italic">“{{ config('site.tagline') }}”</p>
@@ -124,7 +134,7 @@
 
             <div class="reveal reveal-right grid grid-cols-2 gap-3 sm:gap-4">
                 <div class="col-span-2 overflow-hidden rounded-2xl">
-                    <img src="{{ asset('images/about/quality.jpg') }}" alt="Quality inspection at Hibat Apparels" loading="lazy" class="aspect-[16/9] w-full object-cover">
+                    <img src="{{ asset('images/about/quality.jpg') }}" alt="Quality inspection at Hibat Apparels" loading="lazy" class="aspect-video w-full object-cover">
                 </div>
                 <div class="overflow-hidden rounded-2xl">
                     <img src="{{ asset('images/about/sustainability.jpg') }}" alt="Sustainable production at Hibat Apparels" loading="lazy" class="aspect-square w-full object-cover">
