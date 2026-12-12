@@ -1,5 +1,5 @@
 @php
-    $footerProducts = \App\Models\Product::forDisplay()->take(6);
+    $footerProducts = \App\Models\ProductCategory::forDisplay()->take(6);
     $locations = config('site.locations');
     $corporate = $locations[0];
     $usa = $locations[2];
@@ -65,7 +65,7 @@
                 <ul class="mt-5 space-y-3 text-sm">
                     @foreach ($footerProducts as $product)
                         <li>
-                            <a href="{{ route('products') }}#{{ $product->slug }}"
+                            <a href="{{ route('products.show', $product->slug) }}"
                                 class="text-brand-100/60 transition hover:text-white">
                                 {{ $product->name }}
                             </a>

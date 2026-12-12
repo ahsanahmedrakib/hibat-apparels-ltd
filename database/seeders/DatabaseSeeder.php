@@ -29,7 +29,7 @@ class DatabaseSeeder extends Seeder
         $this->call([
             AdminUserSeeder::class,
             HeroSlideSeeder::class,
-            ProductSeeder::class,
+            ProductCategorySeeder::class,
         ]);
     }
 }

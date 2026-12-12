@@ -8,14 +8,14 @@
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
     <body class="min-h-screen bg-cream text-ink antialiased">
-        @if (auth()->user()?->is_admin)
+        @if (auth()->check())
             <div class="min-h-screen lg:grid lg:grid-cols-[17rem_minmax(0,1fr)]">
                 <aside class="flex flex-col border-b border-brand-900/10 bg-brand-950 px-4 py-5 text-white sm:px-6 lg:sticky lg:top-0 lg:h-screen lg:border-b-0 lg:px-5 lg:py-7">
                     <a href="{{ route('home') }}" class="flex items-center gap-3">
                         <span class="grid size-10 place-items-center rounded-xl bg-white text-sm font-bold text-brand-800">HA</span>
                         <span>
                             <span class="block font-display text-base font-semibold">Hibat Apparels</span>
-                            <span class="mt-0.5 block text-xs text-white/55">Admin workspace</span>
+                            <span class="mt-0.5 block text-xs text-white/55">{{ auth()->user()->is_admin ? 'Super admin workspace' : 'Admin workspace' }}</span>
                         </span>
                     </a>
 
@@ -54,6 +54,20 @@
                             Hero slides
                         </a>
                         <a
+                            href="{{ route('admin.categories.index') }}"
+                            @class([
+                                'flex shrink-0 items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition',
+                                'bg-white/12 text-white' => request()->routeIs('admin.categories.*'),
+                                'text-white/65 hover:bg-white/8 hover:text-white' => ! request()->routeIs('admin.categories.*'),
+                            ])
+                            @if (request()->routeIs('admin.categories.*')) aria-current="page" @endif
+                        >
+                            <svg aria-hidden="true" class="size-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+                                <path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H9l2 2h7.5A2.5 2.5 0 0 1 21 9.5v7a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 16.5v-9Z"></path>
+                            </svg>
+                            Product categories
+                        </a>
+                        <a
                             href="{{ route('admin.products.index') }}"
                             @class([
                                 'flex shrink-0 items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition',
@@ -83,13 +97,29 @@
                             </svg>
                             Contact messages
                         </a>
+                        <a
+                            href="{{ route('admin.users.index') }}"
+                            @class([
+                                'flex shrink-0 items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition',
+                                'bg-white/12 text-white' => request()->routeIs('admin.users.*'),
+                                'text-white/65 hover:bg-white/8 hover:text-white' => ! request()->routeIs('admin.users.*'),
+                            ])
+                            @if (request()->routeIs('admin.users.*')) aria-current="page" @endif
+                        >
+                            <svg aria-hidden="true" class="size-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+                                <circle cx="9" cy="8" r="3"></circle>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 20a6 6 0 0 1 12 0"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M16 5.2A3 3 0 0 1 16 11m1 3a5 5 0 0 1 4 5"></path>
+                            </svg>
+                            Users
+                        </a>
                     </nav>
 
                     <div class="mt-4 flex items-center justify-between gap-4 border-t border-white/10 pt-4 lg:mt-6">
-                        <div class="min-w-0">
+                        <a href="{{ route('admin.account.edit') }}" class="min-w-0">
                             <p class="truncate text-sm font-medium">{{ auth()->user()->name }}</p>
-                            <p class="mt-0.5 text-xs text-white/50">Administrator</p>
-                        </div>
+                            <p class="mt-0.5 text-xs text-white/50">{{ auth()->user()->is_admin ? 'Super administrator' : 'Administrator' }}</p>
+                        </a>
                         <form method="POST" action="{{ route('admin.logout') }}">
                             @csrf
                             <button type="submit" class="rounded-lg px-3 py-2 text-sm font-medium text-white/65 transition hover:bg-white/8 hover:text-white">
@@ -101,7 +131,7 @@
 
                 <div class="min-w-0">
                     <header class="flex min-h-16 items-center justify-between border-b border-brand-900/10 bg-white px-4 sm:px-7 lg:px-10">
-                        <p class="text-sm font-medium text-ink/55">Administration</p>
+                        <p class="text-sm font-medium text-ink/55">{{ auth()->user()->is_admin ? 'Administration' : 'Admin area' }}</p>
                         <a href="{{ route('home') }}" class="text-sm font-medium text-brand-700 transition hover:text-brand-950">View website</a>
                     </header>
                     <main class="px-4 py-7 sm:px-7 sm:py-9 lg:px-10 lg:py-10">

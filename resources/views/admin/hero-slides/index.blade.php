@@ -66,13 +66,15 @@
                                             <a href="{{ route('admin.hero-slides.edit', $slide) }}" class="rounded-lg px-3 py-2 text-sm font-medium text-brand-700 transition hover:bg-brand-50">
                                                 Edit
                                             </a>
-                                            <form method="POST" action="{{ route('admin.hero-slides.destroy', $slide) }}" onsubmit="return confirm('Delete this hero slide permanently?')">
-                                                @csrf
-                                                @method('DELETE')
-                                                <button type="submit" class="rounded-lg px-3 py-2 text-sm font-medium text-red-700 transition hover:bg-red-50">
-                                                    Delete
-                                                </button>
-                                            </form>
+                                            @can('delete-content')
+                                                <form method="POST" action="{{ route('admin.hero-slides.destroy', $slide) }}" onsubmit="return confirm('Delete this hero slide permanently?')">
+                                                    @csrf
+                                                    @method('DELETE')
+                                                    <button type="submit" class="rounded-lg px-3 py-2 text-sm font-medium text-red-700 transition hover:bg-red-50">
+                                                        Delete
+                                                    </button>
+                                                </form>
+                                            @endcan
                                         </div>
                                     </td>
                                 </tr>

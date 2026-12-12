@@ -12,7 +12,7 @@ class StoreProductRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return $this->user()?->is_admin ?? false;
+        return $this->user() !== null;
     }
 
     /**
@@ -23,10 +23,10 @@ class StoreProductRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'product_category_id' => ['required', 'integer', 'exists:product_categories,id'],
             'name' => ['required', 'string', 'max:120'],
-            'icon' => ['required', 'string', 'max:50'],
+            'description' => ['nullable', 'string', 'max:2000'],
             'image' => ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'extensions:jpg,jpeg,png,webp', 'max:10240'],
-            'children' => ['nullable', 'string', 'max:2000'],
             'sort_order' => ['nullable', 'integer', 'min:0', 'max:9999'],
             'is_active' => ['boolean'],
         ];

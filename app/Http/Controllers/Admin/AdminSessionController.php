@@ -13,7 +13,7 @@ class AdminSessionController extends Controller
 {
     public function create(): View|RedirectResponse
     {
-        if (Auth::user()?->is_admin) {
+        if (Auth::check()) {
             return redirect()->route('admin.social-images.index');
         }
 
@@ -30,7 +30,6 @@ class AdminSessionController extends Controller
         if (! Auth::attempt([
             'email' => Str::lower($validated['email']),
             'password' => $validated['password'],
-            'is_admin' => true,
         ])) {
             return back()
                 ->withErrors(['email' => 'The provided credentials are invalid.'])

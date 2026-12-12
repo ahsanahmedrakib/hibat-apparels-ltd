@@ -28,20 +28,7 @@
                 @enderror
             </div>
 
-            <div>
-                <label for="password" class="mb-2 block text-sm font-medium text-brand-950">Password</label>
-                <input
-                    id="password"
-                    name="password"
-                    type="password"
-                    autocomplete="current-password"
-                    required
-                    class="w-full rounded-xl border border-brand-900/15 bg-cream px-4 py-3 text-sm text-brand-950 outline-none transition focus:border-brand-600 focus:ring-2 focus:ring-brand-600/15"
-                >
-                @error('password')
-                    <p class="mt-2 text-sm text-red-700">{{ $message }}</p>
-                @enderror
-            </div>
+            <x-password-field />
 
             <button type="submit" class="inline-flex items-center justify-center rounded-full bg-brand-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-brand-700">
                 Sign in

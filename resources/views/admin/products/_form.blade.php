@@ -10,6 +10,24 @@
     @endif
 
     <div>
+        <label for="product_category_id" class="mb-2 block text-sm font-medium text-brand-950">Category</label>
+        <select
+            id="product_category_id"
+            name="product_category_id"
+            required
+            class="w-full rounded-xl border border-brand-900/15 bg-cream px-4 py-3 text-sm text-brand-950 outline-none transition focus:border-brand-600 focus:ring-2 focus:ring-brand-600/15"
+        >
+            <option value="" disabled>Select a category</option>
+            @foreach ($categories as $category)
+                <option value="{{ $category->id }}" @selected((int) old('product_category_id', $product?->product_category_id ?? $selectedCategoryId) === $category->id)>{{ $category->name }}</option>
+            @endforeach
+        </select>
+        @error('product_category_id')
+            <p class="mt-2 text-sm text-red-700">{{ $message }}</p>
+        @enderror
+    </div>
+
+    <div>
         <label for="name" class="mb-2 block text-sm font-medium text-brand-950">Name</label>
         <input
             id="name"
@@ -25,19 +43,17 @@
         @enderror
     </div>
 
-    <div>
-        <label for="icon" class="mb-2 block text-sm font-medium text-brand-950">Icon</label>
-        <select
-            id="icon"
-            name="icon"
-            required
+    <div class="sm:col-span-2">
+        <label for="description" class="mb-2 block text-sm font-medium text-brand-950">Description</label>
+        <textarea
+            id="description"
+            name="description"
+            rows="3"
+            maxlength="2000"
             class="w-full rounded-xl border border-brand-900/15 bg-cream px-4 py-3 text-sm text-brand-950 outline-none transition focus:border-brand-600 focus:ring-2 focus:ring-brand-600/15"
-        >
-            @foreach ($icons as $icon)
-                <option value="{{ $icon }}" @selected(old('icon', $product?->icon ?? 'package') === $icon)>{{ $icon }}</option>
-            @endforeach
-        </select>
-        @error('icon')
+        >{{ old('description', $product?->description) }}</textarea>
+        <p class="mt-2 text-xs text-ink/50">Optional. Shown under the product name in the gallery.</p>
+        @error('description')
             <p class="mt-2 text-sm text-red-700">{{ $message }}</p>
         @enderror
     </div>
@@ -58,19 +74,19 @@
         @enderror
     </div>
 
-    <div class="sm:col-span-2">
-        <label for="children" class="mb-2 block text-sm font-medium text-brand-950">Sub-categories</label>
-        <textarea
-            id="children"
-            name="children"
-            rows="3"
-            maxlength="2000"
-            class="w-full rounded-xl border border-brand-900/15 bg-cream px-4 py-3 text-sm text-brand-950 outline-none transition focus:border-brand-600 focus:ring-2 focus:ring-brand-600/15"
-        >{{ old('children', implode("\n", $product?->children ?? [])) }}</textarea>
-        <p class="mt-2 text-xs text-ink/50">One per line.</p>
-        @error('children')
-            <p class="mt-2 text-sm text-red-700">{{ $message }}</p>
-        @enderror
+    <div>
+        <label for="is_active" class="inline-flex items-center gap-2 text-sm font-medium text-brand-950">
+            <input type="hidden" name="is_active" value="0">
+            <input
+                id="is_active"
+                name="is_active"
+                type="checkbox"
+                value="1"
+                @checked(old('is_active', $editing ? $product->is_active : true))
+                class="size-4 rounded border-brand-900/20 text-brand-600 focus:ring-brand-600/30"
+            >
+            Show this product on the website
+        </label>
     </div>
 
     <div class="sm:col-span-2">
@@ -107,21 +123,6 @@
         @error('image')
             <p class="mt-2 text-sm text-red-700">{{ $message }}</p>
         @enderror
-    </div>
-
-    <div class="sm:col-span-2">
-        <label for="is_active" class="inline-flex items-center gap-2 text-sm font-medium text-brand-950">
-            <input type="hidden" name="is_active" value="0">
-            <input
-                id="is_active"
-                name="is_active"
-                type="checkbox"
-                value="1"
-                @checked(old('is_active', $editing ? $product->is_active : true))
-                class="size-4 rounded border-brand-900/20 text-brand-600 focus:ring-brand-600/30"
-            >
-            Show this product on the website
-        </label>
     </div>
 
     <div class="flex items-center justify-end gap-3 border-t border-brand-900/10 pt-5 sm:col-span-2">

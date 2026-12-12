@@ -3,6 +3,7 @@
 namespace Database\Factories;
 
 use App\Models\Product;
+use App\Models\ProductCategory;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -18,13 +19,11 @@ class ProductFactory extends Factory
     public function definition(): array
     {
         return [
+            'product_category_id' => ProductCategory::factory(),
             'slug' => fake()->unique()->slug(2),
             'name' => fake()->words(2, true),
-            'icon' => 'package',
+            'description' => fake()->sentence(),
             'image' => 'images/products/denim.jpg',
-            'summary' => fake()->sentence(),
-            'children' => [],
-            'highlights' => [],
             'sort_order' => fake()->numberBetween(0, 10),
             'is_active' => true,
         ];

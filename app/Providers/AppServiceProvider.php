@@ -22,7 +22,10 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        Gate::define('manage-social-gallery', fn (User $user): bool => $user->is_admin);
+        Gate::define('access-admin-panel', fn (User $user): bool => true);
+        Gate::define('manage-content', fn (User $user): bool => true);
+        Gate::define('delete-content', fn (User $user): bool => $user->is_admin);
+        Gate::define('manage-users', fn (User $user): bool => $user->is_admin);
 
         if ($this->app->environment('production')) {
             URL::forceScheme('https');

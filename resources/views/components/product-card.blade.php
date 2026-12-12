@@ -1,7 +1,7 @@
 @props(['product', 'index' => 0])
 
 <a
-    href="{{ route('products') }}#{{ $product->slug }}"
+    href="{{ route('products.show', $product->slug) }}"
     class="product-card group relative block overflow-hidden rounded-3xl bg-brand-950 shadow-card focus-visible:outline-none"
     aria-label="{{ $product->name }} - view product category"
 >

@@ -6,7 +6,7 @@
 @section('content')
     @php
         $slides = \App\Models\HeroSlide::forDisplay();
-        $products = \App\Models\Product::forDisplay();
+        $products = \App\Models\ProductCategory::forDisplay();
         $process = config('site.process');
         $whyUs = config('site.why_us');
         $features = array_slice($whyUs, 0, 4);

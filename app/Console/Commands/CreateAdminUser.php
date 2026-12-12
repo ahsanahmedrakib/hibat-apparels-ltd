@@ -12,7 +12,7 @@ use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Password;
 
 #[Signature('admin:create-user')]
-#[Description('Create a private administrator account')]
+#[Description('Create a private super admin account')]
 class CreateAdminUser extends Command
 {
     public function handle(): int
@@ -65,7 +65,7 @@ class CreateAdminUser extends Command
         $admin->is_admin = true;
         $admin->save();
 
-        $this->info('Administrator account created.');
+        $this->info('Super admin account created.');
 
         return self::SUCCESS;
     }

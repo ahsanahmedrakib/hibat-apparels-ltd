@@ -85,6 +85,26 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    document.querySelectorAll('[data-password-toggle]').forEach((toggle) => {
+        const input = document.getElementById(toggle.getAttribute('aria-controls') ?? '');
+        const showIcon = toggle.querySelector('[data-icon-show]');
+        const hideIcon = toggle.querySelector('[data-icon-hide]');
+
+        if (!(input instanceof HTMLInputElement)) {
+            return;
+        }
+
+        const setVisible = (visible) => {
+            input.type = visible ? 'text' : 'password';
+            toggle.setAttribute('aria-pressed', visible ? 'true' : 'false');
+            toggle.setAttribute('aria-label', visible ? 'Hide password' : 'Show password');
+            showIcon?.classList.toggle('hidden', visible);
+            hideIcon?.classList.toggle('hidden', !visible);
+        };
+
+        toggle.addEventListener('click', () => setVisible(input.type === 'password'));
+    });
+
     document.querySelectorAll('[data-image-preview-input]').forEach((inputElement) => {
         const previewId = inputElement.dataset.imagePreviewTarget;
         const preview = previewId ? document.getElementById(previewId) : null;

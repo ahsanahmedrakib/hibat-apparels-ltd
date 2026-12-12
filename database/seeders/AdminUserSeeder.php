@@ -42,11 +42,11 @@ class AdminUserSeeder extends Seeder
         }
 
         $admin = User::query()->firstOrNew(['email' => $email]);
-        $admin->name = 'Site Administrator';
+        $admin->name = 'Site Super Admin';
         $admin->password = $password;
         $admin->is_admin = true;
         $admin->save();
 
-        $this->command?->info('Administrator account seeded.');
+        $this->command?->info('Super admin account seeded.');
     }
 }

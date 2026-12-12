@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\HeroSlide;
 use App\Models\Product;
+use App\Models\ProductCategory;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -34,7 +35,7 @@ class PageTest extends TestCase
             'eyebrow' => 'Managed eyebrow',
             'title' => "First line\nSecond line",
         ]);
-        Product::factory()->create([
+        ProductCategory::factory()->create([
             'name' => 'Managed Product',
             'slug' => 'managed-product',
         ]);
@@ -52,8 +53,8 @@ class PageTest extends TestCase
     {
         HeroSlide::factory()->create(['eyebrow' => 'Visible slide']);
         HeroSlide::factory()->inactive()->create(['eyebrow' => 'Hidden slide']);
-        Product::factory()->create(['name' => 'Visible Product']);
-        Product::factory()->inactive()->create(['name' => 'Hidden Product']);
+        ProductCategory::factory()->create(['name' => 'Visible Product']);
+        ProductCategory::factory()->inactive()->create(['name' => 'Hidden Product']);
 
         $response = $this->get(route('home'));
 
@@ -82,6 +83,50 @@ class PageTest extends TestCase
         foreach (config('site.products') as $product) {
             $response->assertSee($product['name']);
         }
+    }
+
+    public function test_product_category_page_shows_the_gallery_of_its_products(): void
+    {
+        $category = ProductCategory::factory()->create(['slug' => 'denim', 'name' => 'Denim']);
+        Product::factory()->create(['product_category_id' => $category->id, 'name' => 'Denim Shirt']);
+        Product::factory()->create(['product_category_id' => $category->id, 'name' => 'Denim Jacket']);
+
+        $response = $this->get(route('products.show', 'denim'));
+
+        $response->assertOk();
+        $response->assertSee('Products in Denim');
+        $response->assertSee('Denim Shirt');
+        $response->assertSee('Denim Jacket');
+    }
+
+    public function test_product_category_page_only_shows_active_products(): void
+    {
+        $category = ProductCategory::factory()->create(['slug' => 'denim']);
+        Product::factory()->create(['product_category_id' => $category->id, 'name' => 'Visible Shirt']);
+        Product::factory()->inactive()->create(['product_category_id' => $category->id, 'name' => 'Hidden Shirt']);
+
+        $response = $this->get(route('products.show', 'denim'));
+
+        $response->assertOk();
+        $response->assertSee('Visible Shirt');
+        $response->assertDontSee('Hidden Shirt');
+    }
+
+    public function test_product_category_page_falls_back_to_config_children(): void
+    {
+        $response = $this->get(route('products.show', 'functional-outerwear'));
+
+        $response->assertOk();
+        $response->assertSee('Hunting Dress');
+        $response->assertSee('Active Wear');
+    }
+
+    public function test_inactive_or_unknown_product_category_returns_404(): void
+    {
+        ProductCategory::factory()->inactive()->create(['slug' => 'hidden-category']);
+
+        $this->get(route('products.show', 'hidden-category'))->assertNotFound();
+        $this->get(route('products.show', 'does-not-exist'))->assertNotFound();
     }
 
     public function test_service_group_pages_are_displayed(): void

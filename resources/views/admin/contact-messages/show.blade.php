@@ -18,13 +18,15 @@
                 </p>
             </div>
 
-            <form method="POST" action="{{ route('admin.contact-messages.destroy', $message) }}" onsubmit="return confirm('Delete this message permanently?')">
-                @csrf
-                @method('DELETE')
-                <button type="submit" class="inline-flex items-center justify-center rounded-full px-5 py-2.5 text-sm font-semibold text-red-700 transition hover:bg-red-50">
-                    Delete message
-                </button>
-            </form>
+            @can('delete-content')
+                <form method="POST" action="{{ route('admin.contact-messages.destroy', $message) }}" onsubmit="return confirm('Delete this message permanently?')">
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit" class="inline-flex items-center justify-center rounded-full px-5 py-2.5 text-sm font-semibold text-red-700 transition hover:bg-red-50">
+                        Delete message
+                    </button>
+                </form>
+            @endcan
         </div>
 
         <section class="mt-7 overflow-hidden rounded-2xl border border-brand-900/10 bg-white shadow-card">
